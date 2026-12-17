@@ -17,6 +17,8 @@ scoring:
   max_score: 100
   min_alert_score: 80
   min_feed_score: 40
+  # Same blend already stated in this file and in .cursor/rules/scoring.mdc.
+  final_blend: { rule: 0.4, llm: 0.6 }
   stage_bonus:            # earlier = more time to get specified
     announced: 5
     approvals: 10         # EC / CTE granted
