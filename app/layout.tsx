@@ -5,6 +5,7 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: "PumpRadar (IDEX)",
   description: "Market intelligence for industrial positive-displacement pump sales teams in India.",
+  robots: { index: false, follow: false, nocache: true, noarchive: true, nosnippet: true },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

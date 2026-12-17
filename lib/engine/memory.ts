@@ -271,7 +271,7 @@ export function importProjectText(text: string) {
   return { inserted };
 }
 
-export function feed(query: FeedQuery) {
+export function feed(query: FeedQuery, limit = 200) {
   const taxonomy = loadTaxonomy();
   const minDefault = taxonomy.scoring.min_feed_score;
   const minScore = query.minScore ? Number(query.minScore) : minDefault;
@@ -292,7 +292,7 @@ export function feed(query: FeedQuery) {
     });
   }
   rows.sort((a, b) => query.sort === "closing" ? (a.closingAt ?? "").localeCompare(b.closingAt ?? "") : (b.finalScore ?? 0) - (a.finalScore ?? 0));
-  return { rows: rows.slice(0, 200), total: rows.length, minScore };
+  return { rows: rows.slice(0, limit), total: rows.length, minScore };
 }
 
 export function getItem(id: string) {

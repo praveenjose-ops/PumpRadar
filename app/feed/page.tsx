@@ -13,12 +13,26 @@ export default async function FeedPage({ searchParams }: { searchParams: Promise
   const taxonomy = loadTaxonomy();
   const result = feed(query);
   const views = listViews();
+  const scoredQuery = new URLSearchParams();
+  for (const [key, value] of Object.entries(query)) {
+    if (value) scoredQuery.set(key, value);
+  }
+  const scoredCsv = new URLSearchParams(scoredQuery);
+  scoredCsv.set("dataset", "scored");
+  scoredCsv.set("format", "csv");
+  const scoredExcel = new URLSearchParams(scoredQuery);
+  scoredExcel.set("dataset", "scored");
+  scoredExcel.set("format", "xls");
   return (
     <main>
       <h1 className="text-2xl font-semibold">Feed</h1>
       <p className="mt-1 text-sm text-slate-600">{result.total} scored items at or above {result.minScore}. Hard excludes stay off that list. Dates are IST.</p>
       <h2 className="mt-6 text-xl font-semibold">Projects</h2>
       <p className="mt-1 text-sm text-slate-600">{projects.length} petroleum and natural gas projects from the National Infrastructure Pipeline, highest estimated cost first. Each row links to the report the name and cost were taken from.</p>
+      <div className="mt-2 flex gap-2 text-sm">
+        <a className="rounded-md border border-slate-300 bg-white px-3 py-1" href="/feed/export?dataset=projects&format=csv">Export CSV</a>
+        <a className="rounded-md border border-slate-300 bg-white px-3 py-1" href="/feed/export?dataset=projects&format=xls">Export Excel</a>
+      </div>
       <div className="mt-3 overflow-x-auto rounded-lg border border-slate-200 bg-white">
         <table className="w-full text-left text-sm">
           <thead className="border-b border-slate-200 bg-slate-50 text-slate-600">
@@ -46,6 +60,10 @@ export default async function FeedPage({ searchParams }: { searchParams: Promise
         </table>
       </div>
       <h2 className="mt-8 text-xl font-semibold">Scored items</h2>
+      <div className="mt-2 flex gap-2 text-sm">
+        <a className="rounded-md border border-slate-300 bg-white px-3 py-1" href={`/feed/export?${scoredCsv.toString()}`}>Export CSV</a>
+        <a className="rounded-md border border-slate-300 bg-white px-3 py-1" href={`/feed/export?${scoredExcel.toString()}`}>Export Excel</a>
+      </div>
       <form className="mt-4 grid gap-3 rounded-md border border-slate-200 bg-white p-3 md:grid-cols-4" method="get">
         <label className="text-sm">Type
           <select name="kind" defaultValue={query.kind ?? ""} className="mt-1 w-full rounded border border-slate-300 px-2 py-1">

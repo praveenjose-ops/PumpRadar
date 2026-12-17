@@ -1,5 +1,7 @@
 import Link from "next/link";
+import { MarketCharts } from "@/components/market-charts";
 import type { MarketBrief, SourcePoint } from "@/lib/markets/briefs";
+import { marketCharts } from "@/lib/markets/charts";
 
 function Points({ rows }: { rows: SourcePoint[] }) {
   return (
@@ -59,6 +61,7 @@ export function MarketBriefView({
         <ul className="mt-2 list-disc space-y-1 pl-5 text-sm">
           {active.highlights.map((line) => <li key={line}>{line}</li>)}
         </ul>
+        <MarketCharts charts={marketCharts[active.id] ?? []} />
         {sections.map((section) => (
           <section key={section.key} className="mt-5">
             <h3 className="font-medium">{section.label}</h3>

@@ -74,8 +74,6 @@ export default function HomePage() {
         <Link href="/competition" className="rounded-md border border-slate-300 bg-white px-4 py-2">Competition</Link>
         <Link href="/projects" className="rounded-md border border-slate-300 bg-white px-4 py-2">Project board</Link>
         <Link href="/briefs" className="rounded-md border border-slate-300 bg-white px-4 py-2">Monday brief</Link>
-        <Link href="/imports" className="rounded-md border border-slate-300 bg-white px-4 py-2">Imports</Link>
-        <Link href="/admin" className="rounded-md border border-slate-300 bg-white px-4 py-2">Admin</Link>
       </div>
     </main>
   );

@@ -12,7 +12,6 @@ export default function BriefPage() {
   return (
     <main>
       <h1 className="text-2xl font-semibold">Weekly brief</h1>
-      <p className="mt-1 text-sm text-slate-600">{payload.territory}. {payload.territoryNote}</p>
       <p className="mt-2 text-sm"><Link className="underline" href="/briefs/pdf">Download PDF</Link></p>
       <h2 className="mt-6 font-medium">Top tenders</h2>
       <ol className="mt-2 list-decimal pl-5 text-sm">

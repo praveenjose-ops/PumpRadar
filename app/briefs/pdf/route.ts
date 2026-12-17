@@ -6,7 +6,6 @@ export async function GET() {
   const brief = latestBrief();
   if (!brief) return new Response("Run the pipeline first", { status: 404 });
   const lines = [
-    brief.payload.territoryNote,
     ...brief.payload.tenders.map((item) => `Tender: ${item.title} ${item.url ?? ""}`),
     ...brief.payload.actions.map((action) => action),
   ];
