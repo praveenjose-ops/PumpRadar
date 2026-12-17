@@ -23,5 +23,5 @@ export function mondayBriefInstant(now = new Date()): Date {
   const delta = map[weekday] ?? 0;
   const utc = new Date(Date.UTC(Number(pick("year")), Number(pick("month")) - 1, Number(pick("day"))));
   utc.setUTCDate(utc.getUTCDate() - delta);
-  return new Date(utc.getTime() - (5 * 60 + 30) * 60 * 1000 + 10 * 60 * 60 * 1000);
+  return new Date(utc.getTime() - (5 * 60 + 30) * 60 * 1000 + 8 * 60 * 60 * 1000);
 }

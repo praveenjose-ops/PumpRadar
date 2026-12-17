@@ -1,8 +1,0 @@
-{
-  "crons": [
-    {
-      "path": "/api/cron/monday",
-      "schedule": "30 4 * * 1"
-    }
-  ]
-}

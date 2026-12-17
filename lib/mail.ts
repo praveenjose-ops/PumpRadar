@@ -1,7 +1,6 @@
 import { Resend } from "resend";
 
 const TO = process.env.MAIL_TO ?? "pjose@idexcorp.com";
-const SITE = "https://pumpradar-idex.vercel.app";
 
 export const TEST_MAIL_TEXT = "The inputs to PumpRadar (IDEX) has been completed";
 
@@ -25,7 +24,3 @@ export function sendTestMail() {
   return sendMail("PumpRadar", TEST_MAIL_TEXT);
 }
 
-export function sendMondayMail(actions: string[]) {
-  const lines = ["The Monday brief is ready.", `${SITE}/briefs`, ...actions.slice(0, 5)];
-  return sendMail("PumpRadar Monday brief", lines.join("\n"));
-}
