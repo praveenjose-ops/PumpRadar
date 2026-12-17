@@ -371,6 +371,21 @@ export const marketCharts: Record<string, MarketChart[]> = {
   biogas: [
     {
       kind: "bars",
+      title: "CBG blend in transport CNG and domestic PNG",
+      unit: "Percent",
+      source: "PNGRB CBG cell, FY 2025-26; MoPNG obligation",
+      href: "http://pngrb.gov.in/pdf/CBG/20260806_CBG_pipeline.pdf",
+      points: [
+        { label: "FY26 actual", value: 0.92, display: "0.92%" },
+        { label: "FY26 rule", value: 1, display: "1%" },
+        { label: "FY27 rule", value: 3, display: "3%" },
+        { label: "FY28 rule", value: 4, display: "4%" },
+        { label: "FY29 rule", value: 5, display: "5%" },
+      ],
+      note: "FY26 sales were 111.48 MMSCM against a 12,033 MMSCM base. PNGRB projects the FY27 3% step at 1.03 MMSCMD, about 376 MMSCM a year, about 3.4 times the CBG just sold. That multiple is the demand impact.",
+    },
+    {
+      kind: "bars",
       title: "Reliance CBG plants",
       unit: "Plants",
       source: "IBEF news, 18 Nov 2026",
@@ -400,11 +415,11 @@ export const marketCharts: Record<string, MarketChart[]> = {
       href: gobar,
       facts: [
         { label: "SATAT plants", value: "130+" },
-        { label: "Blending", value: "From FY26" },
+        { label: "FY27 blend rule", value: "3% · 1.03 MMSCMD" },
         { label: "Administered price", value: "Rs 2,110 / MMBTU" },
         { label: "Scheme window", value: "FY27–FY36" },
       ],
-      note: "IBEF does not publish a national CBG output series, so none is drawn.",
+      note: "The 3% rule is the FY27 demand step. Many plants were earlier described at 20–60% of rated capacity, so the volume is unused runtime plus new plants.",
     },
   ],
 };

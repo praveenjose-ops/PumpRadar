@@ -20,7 +20,7 @@ export default function HomePage() {
 
   return (
     <main>
-      <h1 className="text-3xl font-semibold">PumpRadar (IDEX)</h1>
+      <h1 className="text-3xl font-semibold">PumpRadar</h1>
       <p className="mt-2 max-w-3xl text-slate-700">
         Positive-displacement pump opportunities from the fixture set: tenders, projects, news, and trade. Scores and the Monday brief are built from these stored items.
       </p>

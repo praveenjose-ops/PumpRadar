@@ -9,7 +9,7 @@ export default async function GrowingSegmentsPage({ searchParams }: { searchPara
   return (
     <MarketBriefView
       title="Growing Segments"
-      intro="Semiconductor and biogas notes from IBEF. These are not in the scored feed. Plant counts and scheme outlays are included only where IBEF published them."
+      intro="Semiconductor and biogas notes. Plant counts and scheme outlays are included only where a source published them. On Biogas, each point carries the demand impact, and the comments answer how the mandate changes the volume."
       briefs={upcomingBriefs}
       basePath="/growing-segments"
       active={active}

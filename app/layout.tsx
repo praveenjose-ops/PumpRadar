@@ -8,7 +8,7 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  title: "PumpRadar (IDEX)",
+  title: "PumpRadar",
   description: "Market intelligence for industrial positive-displacement pump sales teams in India.",
   robots: { index: false, follow: false, nocache: true, noarchive: true, nosnippet: true },
 };

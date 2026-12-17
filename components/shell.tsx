@@ -16,7 +16,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
       <header className="border-b border-slate-200 bg-white">
         <div className="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-3">
           <div>
-            <Link href="/" className="text-lg font-semibold">PumpRadar (IDEX)</Link>
+            <Link href="/" className="text-lg font-semibold">PumpRadar</Link>
             <p className="text-xs text-slate-500">Date updated: 17 Dec 2026</p>
           </div>
           <nav className="flex flex-wrap gap-1 text-sm text-slate-700">

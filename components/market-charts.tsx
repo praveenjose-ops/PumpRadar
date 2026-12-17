@@ -2,6 +2,17 @@ import type { MarketChart } from "@/lib/markets/charts";
 
 const fills = ["#0f766e", "#155e75", "#1d4ed8", "#b45309", "#334155"];
 
+function Marked({ text }: { text: string }) {
+  const parts = text.split(/(\bimpact\b)/gi);
+  return parts.map((part, index) =>
+    /^impact$/i.test(part) ? (
+      <span key={index} className="font-bold underline">{part}</span>
+    ) : (
+      part
+    ),
+  );
+}
+
 function Source({ chart }: { chart: MarketChart }) {
   return (
     <a className="text-xs text-slate-500 underline" href={chart.href}>
@@ -31,7 +42,7 @@ function Bars({ chart }: { chart: Extract<MarketChart, { kind: "bars" }> }) {
           </div>
         ))}
       </div>
-      {chart.note ? <p className="mt-3 text-xs text-slate-500">{chart.note}</p> : null}
+      {chart.note ? <p className="mt-3 text-xs text-slate-500"><Marked text={chart.note} /></p> : null}
       <div className="mt-2"><Source chart={chart} /></div>
     </figure>
   );
@@ -47,7 +58,7 @@ function Meter({ chart }: { chart: Extract<MarketChart, { kind: "meter" }> }) {
       <div className="mt-3 h-3 overflow-hidden rounded-full bg-slate-200">
         <div className="h-full rounded-full bg-teal-700" style={{ width: `${width}%` }} />
       </div>
-      {chart.note ? <p className="mt-3 text-xs text-slate-500">{chart.note}</p> : null}
+      {chart.note ? <p className="mt-3 text-xs text-slate-500"><Marked text={chart.note} /></p> : null}
       <div className="mt-2"><Source chart={chart} /></div>
     </figure>
   );
@@ -65,7 +76,7 @@ function Facts({ chart }: { chart: Extract<MarketChart, { kind: "facts" }> }) {
           </div>
         ))}
       </dl>
-      {chart.note ? <p className="mt-3 text-xs text-slate-500">{chart.note}</p> : null}
+      {chart.note ? <p className="mt-3 text-xs text-slate-500"><Marked text={chart.note} /></p> : null}
       <div className="mt-2"><Source chart={chart} /></div>
     </figure>
   );
