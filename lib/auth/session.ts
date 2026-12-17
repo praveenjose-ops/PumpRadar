@@ -52,7 +52,10 @@ export async function verifySession(token: string | undefined | null): Promise<S
   if (!body || !signature) return null;
   const key = await hmacKey();
   if (!key) return null;
-  const valid = await crypto.subtle.verify("HMAC", key, base64UrlToBytes(signature), new TextEncoder().encode(body));
+  const signatureBytes = base64UrlToBytes(signature);
+  const signatureBuffer = new ArrayBuffer(signatureBytes.byteLength);
+  new Uint8Array(signatureBuffer).set(signatureBytes);
+  const valid = await crypto.subtle.verify("HMAC", key, signatureBuffer, new TextEncoder().encode(body));
   if (!valid) return null;
   try {
     const parsed = JSON.parse(new TextDecoder().decode(base64UrlToBytes(body))) as Session;
