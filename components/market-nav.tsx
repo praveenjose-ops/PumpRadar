@@ -4,14 +4,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 const links = [
-  ["Market intelligence", "/market"],
-  ["Feed", "/feed"],
+  ["Market intelligence", "/competition"],
   ["Competition", "/competition"],
-  ["Industries", "/industries"],
-  ["Growing Segments", "/growing-segments"],
-  ["Projects", "/projects"],
-  ["Alerts", "/alerts"],
-  ["Brief", "/briefs"],
 ];
 
 const roots = ["/market", "/feed", "/competition", "/industries", "/growing-segments", "/upcoming", "/projects", "/alerts", "/briefs", "/items"];

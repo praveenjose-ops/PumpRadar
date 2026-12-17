@@ -1,7 +1,7 @@
 import { Catalog, type CatalogShelf } from "@/components/catalog";
 import { allows } from "@/lib/auth/roles";
 import { currentSession } from "@/lib/auth/current";
-import { ensureFixtureData, feed } from "@/lib/engine/memory";
+import { ensureFixtureData } from "@/lib/engine/memory";
 import { industryBriefs, upcomingBriefs } from "@/lib/markets/briefs";
 import { families, marketSections, presentations, specifications } from "@/lib/sales/library";
 
@@ -31,14 +31,7 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
     shelves.push({
       id: "market-intelligence",
       title: "Market intelligence",
-      items: [
-        ...marketSections,
-        ...feed({ minScore: "0" }).rows.slice(0, 8).map((item) => ({
-          title: item.title,
-          detail: `${item.kind} · ${item.state ?? "—"} · score ${item.finalScore == null ? "—" : item.finalScore.toFixed(1)}`,
-          href: `/items/${item.id}`,
-        })),
-      ],
+      items: marketSections,
     });
   }
 

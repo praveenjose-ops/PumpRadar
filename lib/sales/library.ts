@@ -1,3 +1,5 @@
+export type FamilyLink = { title: string; detail: string; href: string };
+
 export type LibraryRecord = {
   slug: string;
   title: string;
@@ -6,6 +8,7 @@ export type LibraryRecord = {
   source: string;
   pdf?: string;
   points: string[];
+  links?: FamilyLink[];
 };
 
 export const presentations = [
@@ -69,61 +72,75 @@ export const specifications: LibraryRecord[] = [
 
 export const families: LibraryRecord[] = [
   {
-    slug: "internal-gear",
-    title: "Internal gear",
-    detail: "Viking CI for asphalt and bitumen transfer.",
-    href: "/library/family/internal-gear",
-    source: "https://www.vikingpump.com/asphalt",
-    pdf: "/specs/viking-ci-catalog-section.pdf",
-    points: [
-      "Viking CI is the internal-gear pump in this library.",
-      "Duty in the deck is hot bitumen and asphalt transfer.",
+    slug: "viking",
+    title: "Viking",
+    detail: "Industrial, energy, hygienic, and asphalt pages on vikingpump.com.",
+    href: "/library/family/viking",
+    source: "https://www.vikingpump.com/pumps",
+    points: [],
+    links: [
+      { title: "All pumps", detail: "The full Viking pump list.", href: "https://www.vikingpump.com/pumps" },
+      { title: "Industrial", detail: "Gear pumps for industrial fluids.", href: "https://www.vikingpump.com/industrial" },
+      { title: "Energy", detail: "Pumps for energy service.", href: "https://www.vikingpump.com/energy" },
+      { title: "Hygienic", detail: "Lobe and circumferential-piston pumps.", href: "https://www.vikingpump.com/hygienic" },
+      { title: "Asphalt", detail: "Asphalt and bitumen pumping.", href: "https://www.vikingpump.com/asphalt" },
+      { title: "34 Series", detail: "Jacketed asphalt pump.", href: "https://www.vikingpump.com/pumps/34-series" },
+      { title: "SteriLobe", detail: "Hygienic rotary lobe series.", href: "https://www.vikingpump.com/pumps/sterilobe-series" },
+      { title: "Biopharma lobe", detail: "Hygienic rotary lobe for biopharma.", href: "https://www.vikingpump.com/biopharma-hygienic-rotary-lobe-pumps" },
+      { title: "Transport", detail: "Tanker pumps.", href: "https://www.vikingpump.com/transport" },
     ],
   },
   {
-    slug: "hygienic-lobe",
-    title: "Hygienic lobe",
-    detail: "SteriLobe for fermentation, buffers, and biopharma.",
-    href: "/library/family/hygienic-lobe",
-    source: "https://www.vikingpump.com/biopharma-hygienic-rotary-lobe-pumps",
-    pdf: "/specs/sterilobe-series-technical-section.pdf",
-    points: [
-      "SteriLobe is the hygienic lobe pump in this library.",
-      "Duty in the deck is fermentation, buffers, and biopharma.",
+    slug: "pulsafeeder",
+    title: "Pulsafeeder",
+    detail: "Metering, rotary gear, and peristaltic pages on pulsafeeder.com.",
+    href: "/library/family/pulsafeeder",
+    source: "https://pulsafeeder.com/",
+    points: [],
+    links: [
+      { title: "Pulsafeeder", detail: "The company site.", href: "https://pulsafeeder.com/" },
+      { title: "Diaphragm metering", detail: "Electric diaphragm metering pumps.", href: "https://pulsafeeder.com/diaphragm-metering-pumps/" },
+      { title: "Pulsatron", detail: "Solenoid diaphragm metering.", href: "https://pulsafeeder.com/diaphragm-metering-pumps/pulsatron/" },
+      { title: "NextStep", detail: "Stepper-motor metering.", href: "https://pulsafeeder.com/diaphragm-metering-pumps/nextstep/" },
+      { title: "GreenLine", detail: "Mechanical diaphragm pump.", href: "https://pulsafeeder.com/diaphragm-metering-pumps/greenline-pump/" },
+      { title: "PulsaPro", detail: "Hydraulic diaphragm metering.", href: "https://pulsafeeder.com/diaphragm-metering-pumps/pulsapro/" },
+      { title: "Rotary gear", detail: "Sealless gear pumps.", href: "https://pulsafeeder.com/rotary-gear-pumps/" },
+      { title: "Eclipse", detail: "Sealless rotary gear transfer.", href: "https://pulsafeeder.com/rotary-gear-pumps/eclipse/" },
+      { title: "ISOChem", detail: "Mag-drive rotary gear.", href: "https://pulsafeeder.com/rotary-gear-pumps/isochem/" },
+      { title: "Peristaltic", detail: "Chem-Tech, PeriFlo, and Mec-O-Matic.", href: "https://pulsafeeder.com/peristaltic-dosing-pumps/" },
     ],
   },
   {
-    slug: "electric-diaphragm",
-    title: "Electric diaphragm",
-    detail: "Cognito EODD where seals and shear matter.",
-    href: "/library/family/electric-diaphragm",
+    slug: "warren-rupp",
+    title: "Warren Rupp",
+    detail: "SANDPIPER air-operated diaphragm pages.",
+    href: "/library/family/warren-rupp",
+    source: "https://www.sandpiperpump.com/pumps",
+    points: [],
+    links: [
+      { title: "SANDPIPER", detail: "Warren Rupp’s SANDPIPER site.", href: "https://www.sandpiperpump.com/" },
+      { title: "All pumps", detail: "The SANDPIPER pump list.", href: "https://www.sandpiperpump.com/pumps" },
+      { title: "Standard duty", detail: "Metallic and non-metallic ball-valve pumps.", href: "https://www.sandpiperpump.com/pumps/standard-duty" },
+      { title: "Heavy-duty flap", detail: "Flap-valve pumps for solids.", href: "https://www.sandpiperpump.com/pumps/heavy-duty-flap" },
+      { title: "Containment duty", detail: "Pumps for hazardous fluids.", href: "https://www.sandpiperpump.com/pumps/containment-duty" },
+      { title: "Specialty", detail: "Sanitary, high pressure, and gas-powered pumps.", href: "https://www.sandpiperpump.com/pumps/specialty" },
+      { title: "EvolutionX", detail: "1 inch non-metallic AODD.", href: "https://www.sandpiperpump.com/pumps/evolutionx" },
+      { title: "EvolutionX 2 inch", detail: "2 inch non-metallic AODD.", href: "https://www.sandpiperpump.com/pumps/2-inch-aodd-pumps-evolutionx" },
+    ],
+  },
+  {
+    slug: "cognito",
+    title: "Cognito",
+    detail: "Electric diaphragm pumps on the SANDPIPER Cognito page.",
+    href: "/library/family/cognito",
     source: "https://www.sandpiperpump.com/cognito",
-    pdf: "/specs/cognito-eodd-datasheet.pdf",
-    points: [
-      "Cognito EODD is the electric diaphragm pump in this library.",
-      "Duty in the deck is resins, paints, and specialty chemicals.",
-    ],
-  },
-  {
-    slug: "air-operated-diaphragm",
-    title: "Air-operated diaphragm",
-    detail: "EvolutionX PP for acids, alkali, and specialty chemicals.",
-    href: "/library/family/air-operated-diaphragm",
-    source: "https://www.sandpiperpump.com/pumps/evolutionx",
-    pdf: "/specs/evolutionx-datasheet.pdf",
-    points: [
-      "EvolutionX PP is the air-operated diaphragm pump in this library.",
-      "Duty in the deck is chemicals and specialty chemicals.",
+    points: [],
+    links: [
+      { title: "Cognito EODD", detail: "Electric diaphragm pumps and accessories.", href: "https://www.sandpiperpump.com/cognito" },
     ],
   },
 ];
 
 export const marketSections = [
-  { title: "Feed", detail: "Tenders, projects, news, and trade, scored for pump relevance.", href: "/feed?minScore=0" },
   { title: "Competition", detail: "New product introductions, releases, and wins.", href: "/competition" },
-  { title: "Industries", detail: "The nine industry notes, forecast, and pump impact.", href: "/industries" },
-  { title: "Growing Segments", detail: "Semiconductor and biogas.", href: "/growing-segments" },
-  { title: "Projects", detail: "Named accounts and the largest infrastructure projects.", href: "/projects" },
-  { title: "Alerts", detail: "Items held in the app for follow-up.", href: "/alerts" },
-  { title: "Brief", detail: "The weekly brief, kept in the app.", href: "/briefs" },
 ];

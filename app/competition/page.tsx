@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { competitionReport, ensureFixtureData } from "@/lib/engine/memory";
-import { marketSections } from "@/lib/sales/library";
 import { formatIst } from "@/lib/time";
 
 export const dynamic = "force-dynamic";
@@ -11,11 +10,6 @@ export default function CompetitionPage() {
   return (
     <main>
       <h1 className="text-2xl font-semibold">Market intelligence</h1>
-      <div className="mt-3 flex gap-2 overflow-x-auto">
-        {marketSections.map((section) => (
-          <Link key={section.href} href={section.href} className="shrink-0 rounded-full bg-white px-3 py-2 text-sm shadow-sm">{section.title}</Link>
-        ))}
-      </div>
       <h2 className="mt-6 text-lg font-medium">Competition</h2>
       <p className="mt-1 max-w-3xl text-sm text-slate-600">
         Competitor news is limited to new product introductions, new releases, and new wins. Other mentions stay off this page.

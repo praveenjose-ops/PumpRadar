@@ -3,7 +3,6 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { currentSession } from "@/lib/auth/current";
 import { allows, type Permission } from "@/lib/auth/roles";
-import { MarketNav } from "./market-nav";
 import { KeepLibrary } from "./phone-library";
 import { SearchBox } from "./search-box";
 
@@ -19,7 +18,6 @@ export async function Shell({ children }: { children: React.ReactNode }) {
   const session = await currentSession();
   if (!session) return <div className="min-h-screen bg-[#eaeded]">{children}</div>;
   const visible = tabs.filter((tab) => tab.permission === null || allows(session.role, tab.permission));
-  const showMarketNav = allows(session.role, "market");
 
   return (
     <div className="min-h-screen bg-[#eaeded]">
@@ -36,7 +34,6 @@ export async function Shell({ children }: { children: React.ReactNode }) {
           </Suspense>
         </div>
       </header>
-      {showMarketNav ? <MarketNav /> : null}
       </div>
       <div className="mx-auto max-w-6xl px-3 pb-24 pt-4">{children}</div>
       <nav className="fixed inset-x-0 bottom-0 z-30 border-t border-slate-200 bg-white pb-[env(safe-area-inset-bottom)]">
