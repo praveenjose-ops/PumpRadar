@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { latestBrief } from "@/lib/engine/memory";
+import { competitionReport, latestBrief } from "@/lib/engine/memory";
 import { formatIst } from "@/lib/time";
 
 export default function BriefPage() {
@@ -8,6 +8,7 @@ export default function BriefPage() {
     return <main><h1 className="text-2xl font-semibold">Weekly brief</h1><p className="mt-2">Run the pipeline first.</p></main>;
   }
   const { payload } = brief;
+  const competition = competitionReport();
   return (
     <main>
       <h1 className="text-2xl font-semibold">Weekly brief</h1>
@@ -25,10 +26,18 @@ export default function BriefPage() {
           <li key={item.id}>{item.title}. Stage {item.stage ?? "unset"}. Pumps {item.pumpTypes.join(", ") || "none named in the text"}. {item.url}</li>
         ))}
       </ul>
-      <h2 className="mt-6 font-medium">Competitor moves</h2>
-      <ul className="mt-2 list-disc pl-5 text-sm">
-        {payload.competitorMoves.map((item) => <li key={item.id}>{item.title}. {item.url}</li>)}
-      </ul>
+      <h2 className="mt-6 font-medium">Competition</h2>
+      <p className="mt-1 text-sm text-slate-600">New product introductions, new releases, and new wins.</p>
+      {competition.map((group) => (
+        <section key={group.id} className="mt-4">
+          <h3 className="text-sm font-medium">{group.label}</h3>
+          <ul className="mt-2 list-disc pl-5 text-sm">
+            {group.items.length === 0 ? <li>None this week.</li> : group.items.map((item) => (
+              <li key={item.id}>{item.competitor}: {item.title}. {item.url}</li>
+            ))}
+          </ul>
+        </section>
+      ))}
       <h2 className="mt-6 font-medium">HS trade trend</h2>
       <p className="text-sm text-slate-600">841320 is excluded.</p>
       <ul className="mt-2 text-sm">

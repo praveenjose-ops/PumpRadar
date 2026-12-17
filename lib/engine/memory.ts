@@ -1,4 +1,5 @@
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
 import path from "node:path";
 import { randomUUID } from "node:crypto";
 import { hashEmbedding } from "../embeddings";
@@ -7,6 +8,7 @@ import { proposeWeights, type Sample } from "../scoring/learn";
 import { loadTaxonomy } from "../taxonomy";
 import { importProjectCsv, importTradeCsv, type ColumnMapping, type TradeRow } from "../trade";
 import { collectorRisks } from "../compliance";
+import { competitionGroups } from "../competition";
 import { enrichItem, mergeNearDuplicate, planAlerts, planBrief, type EngineAlert, type EngineItem } from "./plan";
 
 type Feedback = { itemId: string; label: "relevant" | "not_relevant" | "won" | "lost"; at: string };
@@ -40,22 +42,41 @@ const empty = (): State => ({
   proposals: [],
 });
 
+let memory: State | null = null;
+
 function file(): string {
-  const dir = path.join(process.cwd(), "data");
+  const dir = process.env.VERCEL ? path.join(tmpdir(), "pumpradar") : path.join(process.cwd(), "data");
   mkdirSync(dir, { recursive: true });
   return path.join(dir, "state.json");
 }
 
-function load(): State {
+function readSnapshot(): State | null {
   try {
-    return { ...empty(), ...JSON.parse(readFileSync(file(), "utf8")) } as State;
+    const raw = readFileSync(path.join(process.cwd(), "fixtures", "demo-state.json"), "utf8");
+    return { ...empty(), ...JSON.parse(raw) } as State;
   } catch {
-    return empty();
+    return null;
+  }
+}
+
+function load(): State {
+  if (memory) return memory;
+  try {
+    memory = { ...empty(), ...JSON.parse(readFileSync(file(), "utf8")) } as State;
+    return memory;
+  } catch {
+    memory = readSnapshot() ?? empty();
+    return memory;
   }
 }
 
 function save(state: State) {
-  writeFileSync(file(), JSON.stringify(state));
+  memory = state;
+  try {
+    writeFileSync(file(), JSON.stringify(state));
+  } catch {
+    // A hosted copy can keep the working set in memory when the disk is read-only.
+  }
 }
 
 export type FeedQuery = {
@@ -271,7 +292,7 @@ export function feed(query: FeedQuery) {
     });
   }
   rows.sort((a, b) => query.sort === "closing" ? (a.closingAt ?? "").localeCompare(b.closingAt ?? "") : (b.finalScore ?? 0) - (a.finalScore ?? 0));
-  return { rows: rows.slice(0, 100), total: rows.length, minScore };
+  return { rows: rows.slice(0, 200), total: rows.length, minScore };
 }
 
 export function getItem(id: string) {
@@ -297,6 +318,85 @@ export function addFeedback(itemId: string, label: Feedback["label"]) {
   save(state);
 }
 
+const NIP_SOURCE = "https://www.pppinindia.gov.in/report/Report-of-the%20Task-Force-National-Infrastructure-Pipeline-(NIP)-%20Volume-3A_1686032737.pdf";
+
+const nipStage: Record<string, string> = {
+  "under implementation": "construction",
+  conceptualisation: "announced",
+  development: "feed_design",
+};
+
+export function importNipProjects() {
+  const state = load();
+  const rows = JSON.parse(readFileSync(path.join(process.cwd(), "fixtures", "nip-mopng-projects.json"), "utf8")) as Array<{
+    n: number;
+    name: string;
+    agency: string | null;
+    stage: string;
+    tpc: number | null;
+  }>;
+  let inserted = 0;
+  for (const row of rows) {
+    const externalId = `NIP-MOPNG-${String(row.n).padStart(3, "0")}`;
+    if (state.items.some((item) => item.sourceKey === "nip_mopng" && item.externalId === externalId)) continue;
+    const name = row.name.split(/\s---\s|\*\*/)[0].replace(/\s+/g, " ").trim();
+    const agency = row.agency ?? "not named in the table";
+    const cost = row.tpc == null ? "not stated" : `Rs ${row.tpc.toLocaleString("en-IN")} crore`;
+    state.items.push(enrichItem({
+      id: randomUUID(),
+      sourceKey: "nip_mopng",
+      externalId,
+      kind: "project",
+      title: name,
+      body: `${name}. Implementing agency ${agency}. NIP stage: ${row.stage}. Estimated total project cost ${cost}. Listed in Table 5 of the NIP Task Force report, Ministry of Petroleum and Natural Gas.`,
+      state: null,
+      closingAt: null,
+      publishedAt: "2020-04-29T00:00:00Z",
+      valueInrCrore: row.tpc,
+      sourceValue: row.tpc == null ? null : cost,
+      stage: nipStage[row.stage] ?? null,
+      url: NIP_SOURCE,
+      org: row.agency,
+      raw: row,
+      contentHash: contentHash(row),
+      embedding: null,
+      mergedFrom: [],
+      applicationGroupId: null,
+      pumpTypes: [],
+      ruleScore: null,
+      llmRelevance: null,
+      finalScore: null,
+      valueBand: null,
+      rationale: null,
+      enrichmentStatus: null,
+      modelVersion: null,
+      taxonomyVersion: null,
+      hardExclude: false,
+      featureCounts: null,
+    }, loadTaxonomy()));
+    inserted += 1;
+  }
+  if (inserted > 0) save(state);
+  return inserted;
+}
+
+export function ensureFixtureData() {
+  if (load().items.length === 0) runFixturePipeline();
+  importNipProjects();
+}
+
+export function sourcedProjects() {
+  return load().items
+    .filter((item) => item.sourceKey === "nip_mopng" && item.kind === "project")
+    .sort((a, b) => (b.valueInrCrore ?? 0) - (a.valueInrCrore ?? 0));
+}
+
+export function countsByKind() {
+  const counts: Record<string, number> = { tender: 0, project: 0, news: 0, trade: 0 };
+  for (const item of load().items) counts[item.kind] = (counts[item.kind] ?? 0) + 1;
+  return counts;
+}
+
 export function snapshot() {
   const state = load();
   const failed = state.items.filter((item) => item.enrichmentStatus === "needs_review").length;
@@ -317,6 +417,10 @@ export function snapshot() {
     proposals: state.proposals.slice(0, 5),
     llmCostUsd: 0,
   };
+}
+
+export function competitionReport() {
+  return competitionGroups(load().items, loadTaxonomy());
 }
 
 export function listAlerts() {

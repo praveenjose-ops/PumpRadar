@@ -3,7 +3,7 @@ import { Shell } from "@/components/shell";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "PumpRadar",
+  title: "PumpRadar (IDEX)",
   description: "Market intelligence for industrial positive-displacement pump sales teams in India.",
 };
 

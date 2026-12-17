@@ -572,8 +572,8 @@
     "source_key": "news_rss",
     "external_id": "NEWS-2026-11-19-SEEPEX",
     "kind": "news",
-    "title": "Seepex sludge pumps at a Tamil Nadu sugar mill",
-    "body": "Seepex progressive cavity pumps are moving press mud and sludge at a sugar mill in Tamil Nadu that is adding a biogas line.",
+    "title": "Seepex introduces a progressive cavity pump for biogas sludge",
+    "body": "Seepex introduces a new product for press-mud and sludge transfer, aimed at sugar mills in Tamil Nadu that are adding a biogas line.",
     "state": "Tamil Nadu",
     "closing_at": null,
     "published_at": "2026-11-19T02:00:00Z",
@@ -582,15 +582,15 @@
     "stage": null,
     "payload": {
       "publisher": "trade press",
-      "headline": "Seepex sludge pumps at a Tamil Nadu sugar mill"
+      "headline": "Seepex introduces a progressive cavity pump for biogas sludge"
     }
   },
   {
     "source_key": "news_rss",
     "external_id": "NEWS-2026-12-11-GRUNDFOS",
     "kind": "news",
-    "title": "Grundfos dosing quoted in a Rajasthan water scheme",
-    "body": "A note on an AMRUT water scheme in Rajasthan quotes Grundfos dosing pumps for hypo and alum. No tender reference is given.",
+    "title": "Grundfos dosing releases a hypo metering pump",
+    "body": "Grundfos dosing releases a new model for hypo and alum dosing. A note mentions an AMRUT water scheme in Rajasthan and gives no tender reference.",
     "state": "Rajasthan",
     "closing_at": null,
     "published_at": "2026-12-11T06:30:00Z",
@@ -599,7 +599,7 @@
     "stage": null,
     "payload": {
       "publisher": "trade press",
-      "headline": "Grundfos dosing quoted in a Rajasthan water scheme"
+      "headline": "Grundfos dosing releases a hypo metering pump"
     }
   },
   {

@@ -1,10 +1,14 @@
 import Link from "next/link";
 import { saveViewAction } from "@/app/actions";
-import { feed, listViews } from "@/lib/engine/memory";
+import { ensureFixtureData, feed, listViews, sourcedProjects } from "@/lib/engine/memory";
 import { formatIst } from "@/lib/time";
 import { loadTaxonomy } from "@/lib/taxonomy";
 
+export const dynamic = "force-dynamic";
+
 export default async function FeedPage({ searchParams }: { searchParams: Promise<Record<string, string | undefined>> }) {
+  ensureFixtureData();
+  const projects = sourcedProjects();
   const query = await searchParams;
   const taxonomy = loadTaxonomy();
   const result = feed(query);
@@ -12,7 +16,36 @@ export default async function FeedPage({ searchParams }: { searchParams: Promise
   return (
     <main>
       <h1 className="text-2xl font-semibold">Feed</h1>
-      <p className="mt-1 text-sm text-slate-600">{result.total} items at or above {result.minScore}. Hard excludes stay off this list. Dates are IST.</p>
+      <p className="mt-1 text-sm text-slate-600">{result.total} scored items at or above {result.minScore}. Hard excludes stay off that list. Dates are IST.</p>
+      <h2 className="mt-6 text-xl font-semibold">Projects</h2>
+      <p className="mt-1 text-sm text-slate-600">{projects.length} petroleum and natural gas projects from the National Infrastructure Pipeline, highest estimated cost first. Each row links to the report the name and cost were taken from.</p>
+      <div className="mt-3 overflow-x-auto rounded-lg border border-slate-200 bg-white">
+        <table className="w-full text-left text-sm">
+          <thead className="border-b border-slate-200 bg-slate-50 text-slate-600">
+            <tr>
+              <th className="px-3 py-2 font-medium">Project</th>
+              <th className="px-3 py-2 font-medium">Agency</th>
+              <th className="px-3 py-2 font-medium">Stage</th>
+              <th className="px-3 py-2 font-medium">Cost (crore)</th>
+              <th className="px-3 py-2 font-medium">Source</th>
+            </tr>
+          </thead>
+          <tbody>
+            {projects.map((item) => (
+              <tr key={item.id} className="border-b border-slate-100 last:border-0">
+                <td className="px-3 py-3">
+                  <Link href={`/items/${item.id}`} className="font-medium hover:underline">{item.title}</Link>
+                </td>
+                <td className="px-3 py-3">{item.org ?? "—"}</td>
+                <td className="px-3 py-3">{item.stage ?? "—"}</td>
+                <td className="px-3 py-3">{item.valueInrCrore ?? "—"}</td>
+                <td className="px-3 py-3">{item.url ? <a className="underline" href={item.url}>NIP Volume 3A</a> : "—"}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <h2 className="mt-8 text-xl font-semibold">Scored items</h2>
       <form className="mt-4 grid gap-3 rounded-md border border-slate-200 bg-white p-3 md:grid-cols-4" method="get">
         <label className="text-sm">Type
           <select name="kind" defaultValue={query.kind ?? ""} className="mt-1 w-full rounded border border-slate-300 px-2 py-1">
@@ -61,18 +94,37 @@ export default async function FeedPage({ searchParams }: { searchParams: Promise
           <Link key={view.name} href={`/feed?${new URLSearchParams(view.filters).toString()}`}>{view.name}</Link>
         ))}
       </div>
-      <ul className="mt-4 divide-y divide-slate-200 rounded-md border border-slate-200 bg-white">
-        {result.rows.map((item) => (
-          <li key={item.id} className="grid gap-1 px-3 py-3 md:grid-cols-[1fr_8rem_8rem]">
-            <div>
-              <Link href={`/items/${item.id}`} className="font-medium">{item.title}</Link>
-              <p className="text-sm text-slate-600">{item.kind} · {item.state ?? "—"} · {item.applicationGroupId ?? "unmatched"} · {item.org ?? ""}</p>
-            </div>
-            <p className="text-sm">{item.finalScore == null ? "—" : item.finalScore.toFixed(1)}</p>
-            <p className="text-sm">{formatIst(item.closingAt)}</p>
-          </li>
-        ))}
-      </ul>
+      <div className="mt-4 overflow-x-auto rounded-lg border border-slate-200 bg-white">
+        <table className="w-full text-left text-sm">
+          <thead className="border-b border-slate-200 bg-slate-50 text-slate-600">
+            <tr>
+              <th className="px-3 py-2 font-medium">Item</th>
+              <th className="px-3 py-2 font-medium">Type</th>
+              <th className="px-3 py-2 font-medium">Sector</th>
+              <th className="px-3 py-2 font-medium">State</th>
+              <th className="px-3 py-2 font-medium">Value (crore)</th>
+              <th className="px-3 py-2 font-medium">Score</th>
+              <th className="px-3 py-2 font-medium">Closing (IST)</th>
+            </tr>
+          </thead>
+          <tbody>
+            {result.rows.map((item) => (
+              <tr key={item.id} className="border-b border-slate-100 last:border-0">
+                <td className="px-3 py-3">
+                  <Link href={`/items/${item.id}`} className="font-medium hover:underline">{item.title}</Link>
+                  <p className="text-slate-500">{item.org ?? ""}</p>
+                </td>
+                <td className="px-3 py-3 capitalize">{item.kind}</td>
+                <td className="px-3 py-3">{item.applicationGroupId ?? "—"}</td>
+                <td className="px-3 py-3">{item.state ?? "—"}</td>
+                <td className="px-3 py-3">{item.valueInrCrore ?? "—"}</td>
+                <td className="px-3 py-3 font-medium">{item.finalScore == null ? "—" : item.finalScore.toFixed(1)}</td>
+                <td className="px-3 py-3">{formatIst(item.closingAt)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
     </main>
   );
 }

@@ -1,3 +1,4 @@
+import { classifyCompetition, competitionGroups } from "../competition";
 import { cosine, DEDUPE_CANDIDATE_WINDOW, hashEmbedding, NEAR_DUPLICATE_COSINE } from "../embeddings";
 import { deterministicEnrich } from "../scoring/enrich";
 import type { Taxonomy } from "../taxonomy";
@@ -88,8 +89,9 @@ export function planAlerts(items: EngineItem[], taxonomy: Taxonomy, competitors:
       alerts.push({ id: `${item.id}:instant_tender`, itemId: item.id, kind: "instant_tender", reason: "Score is at the alert threshold and closing is within 10 days." });
       continue;
     }
-    if (item.kind === "news" && competitors.some((name) => `${item.title} ${item.body}`.toLowerCase().includes(name.toLowerCase()))) {
-      alerts.push({ id: `${item.id}:instant_news`, itemId: item.id, kind: "instant_news", reason: `Competitor mentioned: ${competitors.find((name) => `${item.title} ${item.body}`.toLowerCase().includes(name.toLowerCase()))}` });
+    const move = classifyCompetition(item, taxonomy, competitors);
+    if (move) {
+      alerts.push({ id: `${item.id}:instant_news`, itemId: item.id, kind: "instant_news", reason: `${move.label}: ${move.competitor}` });
       continue;
     }
     if (item.finalScore >= taxonomy.scoring.min_feed_score) {
@@ -118,10 +120,11 @@ export function planBrief(items: EngineItem[], trade: TradeRow[], taxonomy: Taxo
       application: item.applicationGroupId,
       url: item.url,
     }));
-  const competitorMoves = items
-    .filter((item) => item.kind === "news")
-    .slice(0, 5)
-    .map((item) => ({ id: item.id, title: item.title, url: item.url }));
+  const competitorMoves = competitionGroups(items, taxonomy).map((group) => ({
+    id: group.id,
+    label: group.label,
+    items: group.items.slice(0, 5).map((item) => ({ id: item.id, title: item.title, url: item.url, competitor: item.competitor })),
+  }));
   const trend = tradeTrends(trade).slice(-8);
   const actions = [...tenders.slice(0, 2), ...projects.slice(0, 1)].map((item) => {
     const when = "closingAt" in item && item.closingAt ? ` Closing ${item.closingAt}.` : "";

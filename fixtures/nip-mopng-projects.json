@@ -1,0 +1,1143 @@
+[
+  {
+    "n": 1,
+    "name": "Multi product pipeline from Bina to Kanpur",
+    "agency": "BPCL",
+    "stage": "under implementation",
+    "tpc": 1524
+  },
+  {
+    "n": 2,
+    "name": "Mumbai-Manmad pipeline re-routing",
+    "agency": "BPCL",
+    "stage": "under implementation",
+    "tpc": 450
+  },
+  {
+    "n": 3,
+    "name": "POL depot at Bokaro",
+    "agency": "BPCL",
+    "stage": "under implementation",
+    "tpc": 249
+  },
+  {
+    "n": 4,
+    "name": "Resitement of Raichur Depot to Gulbarga",
+    "agency": "BPCL",
+    "stage": "under implementation",
+    "tpc": 206
+  },
+  {
+    "n": 5,
+    "name": "LPG pipeline from Kochi Refinery to Salem via Coimbatore LPG plant (Kochi Salem Pipeline Pvt",
+    "agency": "BPCL",
+    "stage": "under implementation",
+    "tpc": 1507
+  },
+  {
+    "n": 6,
+    "name": "City gas distribution (CGD) project at Ahmednagar & Aurangabad districts",
+    "agency": "BGRL",
+    "stage": "under implementation",
+    "tpc": 3972
+  },
+  {
+    "n": 7,
+    "name": "CGD project at Ballari & Gadag districts",
+    "agency": "BGRL",
+    "stage": "under implementation",
+    "tpc": 898
+  },
+  {
+    "n": 8,
+    "name": "CGD project at Bidar district Project --- **FY20\u2013FY25** **(Rs crore)",
+    "agency": "BGRL",
+    "stage": "under implementation",
+    "tpc": 146
+  },
+  {
+    "n": 9,
+    "name": "CGD project at Sangli & Satara districts",
+    "agency": "BGRL",
+    "stage": "under implementation",
+    "tpc": 2338
+  },
+  {
+    "n": 10,
+    "name": "CGD project at Angul & Dhenkanal districts",
+    "agency": "BGRL",
+    "stage": "under implementation",
+    "tpc": 606
+  },
+  {
+    "n": 11,
+    "name": "CGD project at Jagatsinghpur & Kendrapara districts",
+    "agency": "BGRL",
+    "stage": "under implementation",
+    "tpc": 486
+  },
+  {
+    "n": 12,
+    "name": "CGD project at Jajpur & Kendujhar districts",
+    "agency": "BGRL",
+    "stage": "under implementation",
+    "tpc": 741
+  },
+  {
+    "n": 13,
+    "name": "CGD project at Satna & Shadol districts",
+    "agency": "BGRL",
+    "stage": "under implementation",
+    "tpc": 332
+  },
+  {
+    "n": 14,
+    "name": "CGD project at Amethi, Pratapgarh & Raebareli districts",
+    "agency": "BGRL",
+    "stage": "under implementation",
+    "tpc": 432
+  },
+  {
+    "n": 15,
+    "name": "CGD project at Bargarh, Debagarh & Sambhalpur districts",
+    "agency": "BGRL",
+    "stage": "under implementation",
+    "tpc": 599
+  },
+  {
+    "n": 16,
+    "name": "CGD project at Bilaspur, Hamirpur & Una districts",
+    "agency": "BGRL",
+    "stage": "under implementation",
+    "tpc": 428
+  },
+  {
+    "n": 17,
+    "name": "CGD project at Rupnagar district Project --- **FY20\u2013FY25** **(Rs crore)",
+    "agency": "BPCL",
+    "stage": "under implementation",
+    "tpc": 173
+  },
+  {
+    "n": 18,
+    "name": "CGD project at Rohtak district",
+    "agency": "BPCL",
+    "stage": "under implementation",
+    "tpc": 261
+  },
+  {
+    "n": 19,
+    "name": "CGD project at Yamunanagar district",
+    "agency": "BPCL",
+    "stage": "under implementation",
+    "tpc": 122
+  },
+  {
+    "n": 20,
+    "name": "CGD project at Saharanpur district",
+    "agency": "BPCL",
+    "stage": "under implementation",
+    "tpc": 187
+  },
+  {
+    "n": 21,
+    "name": "Jagdishpur-Haldia and Bokaro-Dhamra natural gas pipeline (JHBDPL) including Barauni Guwahati Pipeline Section",
+    "agency": "GAIL",
+    "stage": "under implementation",
+    "tpc": 15521
+  },
+  {
+    "n": 22,
+    "name": "Pipeline Project Phase-2",
+    "agency": "GAIL",
+    "stage": "under implementation",
+    "tpc": 5751
+  },
+  {
+    "n": 23,
+    "name": "Vijaipur-Auraiya - Phulpur Pipeline Project",
+    "agency": "GAIL",
+    "stage": "under implementation",
+    "tpc": 2310
+  },
+  {
+    "n": 24,
+    "name": "Sultanpur Jhajjhar Hisar Pipeline Project",
+    "agency": "GAIL",
+    "stage": "under implementation",
+    "tpc": 286
+  },
+  {
+    "n": 25,
+    "name": "Haridwar-Rishikesh-Dehradun Pipeline Project",
+    "agency": "GAIL",
+    "stage": "under implementation",
+    "tpc": 119
+  },
+  {
+    "n": 26,
+    "name": "CGD Varanasi",
+    "agency": "GAIL",
+    "stage": "under implementation",
+    "tpc": 288
+  },
+  {
+    "n": 27,
+    "name": "CGD Bhubaneshwar",
+    "agency": "GAIL",
+    "stage": "under implementation",
+    "tpc": 243
+  },
+  {
+    "n": 28,
+    "name": "CGD Patna",
+    "agency": "GAIL",
+    "stage": "under implementation",
+    "tpc": 360
+  },
+  {
+    "n": 29,
+    "name": "CGD Cuttack Project --- **FY20\u2013FY25** **(Rs crore)",
+    "agency": "GAIL",
+    "stage": "under implementation",
+    "tpc": 182
+  },
+  {
+    "n": 30,
+    "name": "CGD Ranchi",
+    "agency": "GAIL",
+    "stage": "under implementation",
+    "tpc": 226
+  },
+  {
+    "n": 31,
+    "name": "CGD Jamshedpur",
+    "agency": "GAIL",
+    "stage": "under implementation",
+    "tpc": 221
+  },
+  {
+    "n": 32,
+    "name": "Capacity augmentation of Jamnagar Loni LPG Pipeline project",
+    "agency": "GAIL",
+    "stage": "under implementation",
+    "tpc": 182
+  },
+  {
+    "n": 33,
+    "name": "CGD project for Kolkata Geographical Area JV Bengal Gas JV - CGD Company (BGCL)",
+    "agency": null,
+    "stage": "under implementation",
+    "tpc": 5368
+  },
+  {
+    "n": 34,
+    "name": "CGD - Green Gas JV Green Gas JV - CGD",
+    "agency": null,
+    "stage": "under implementation",
+    "tpc": 553
+  },
+  {
+    "n": 35,
+    "name": "CGD - Bengaluru GA",
+    "agency": "GAIL",
+    "stage": "under implementation",
+    "tpc": 6402
+  },
+  {
+    "n": 36,
+    "name": "CGD - Sonipat",
+    "agency": "GAIL",
+    "stage": "under implementation",
+    "tpc": 442
+  },
+  {
+    "n": 37,
+    "name": "CGD - Meerut",
+    "agency": "GAIL",
+    "stage": "under implementation",
+    "tpc": 455
+  },
+  {
+    "n": 38,
+    "name": "CGD - Dewas",
+    "agency": "GAIL",
+    "stage": "under implementation",
+    "tpc": 255
+  },
+  {
+    "n": 39,
+    "name": "CGD - TTZ",
+    "agency": "GAIL",
+    "stage": "under implementation",
+    "tpc": 412
+  },
+  {
+    "n": 40,
+    "name": "CGD - Dehradun",
+    "agency": "GAIL",
+    "stage": "under implementation",
+    "tpc": 1794
+  },
+  {
+    "n": 41,
+    "name": "CGD - Dakshin Kannada",
+    "agency": "GAIL",
+    "stage": "under implementation",
+    "tpc": 1968
+  },
+  {
+    "n": 42,
+    "name": "CGD - Dhanbad Giridh",
+    "agency": "GAIL",
+    "stage": "under implementation",
+    "tpc": 839
+  },
+  {
+    "n": 43,
+    "name": "CGD - Project --- **FY20\u2013FY25** **(Rs crore)",
+    "agency": "GAIL",
+    "stage": "under implementation",
+    "tpc": 716
+  },
+  {
+    "n": 44,
+    "name": "CGD - Sundergarh- Jharsuguda",
+    "agency": "GAIL",
+    "stage": "under implementation",
+    "tpc": 804
+  },
+  {
+    "n": 45,
+    "name": "CGD - Seraikela- Kharsawan",
+    "agency": "GAIL",
+    "stage": "under implementation",
+    "tpc": 896
+  },
+  {
+    "n": 46,
+    "name": "CGD - West Singhbhum",
+    "agency": "GAIL",
+    "stage": "under implementation",
+    "tpc": 124
+  },
+  {
+    "n": 47,
+    "name": "CGD - Raisen- Shajapur-Sehore",
+    "agency": "GAIL",
+    "stage": "under implementation",
+    "tpc": 1634
+  },
+  {
+    "n": 48,
+    "name": "CGD - Mirzapur- Chanduali-Sonbhadra",
+    "agency": "GAIL",
+    "stage": "under implementation",
+    "tpc": 1047
+  },
+  {
+    "n": 49,
+    "name": "CGD - Vadodara Gas JV Vadodara Gas JV - CGD",
+    "agency": null,
+    "stage": "under implementation",
+    "tpc": 373
+  },
+  {
+    "n": 50,
+    "name": "CGD - Mahanagar Gas Limited JV Mahanagar JV - CGD (MGL)",
+    "agency": null,
+    "stage": "under implementation",
+    "tpc": 6145
+  },
+  {
+    "n": 51,
+    "name": "CGD project (NCT of Delhi and NCR) JV Indraprastha JV - CGD",
+    "agency": "IGL",
+    "stage": "under implementation",
+    "tpc": 10595
+  },
+  {
+    "n": 52,
+    "name": "CGD project (Ajmer, Pali & Rajasmand) JV Indraprastha JV - CGD",
+    "agency": "IGL",
+    "stage": "under implementation",
+    "tpc": 2543
+  },
+  {
+    "n": 53,
+    "name": "CGD project (Kanpur, Fatehpur & Hamirpur) JV Indraprastha JV - CGD",
+    "agency": "IGL",
+    "stage": "under implementation",
+    "tpc": 602
+  },
+  {
+    "n": 54,
+    "name": "CGD project (Karnal) JV Indraprastha JV - CGD",
+    "agency": "IGL",
+    "stage": "under implementation",
+    "tpc": 209
+  },
+  {
+    "n": 55,
+    "name": "CGD project (Meerut, JV Indraprastha JV - CGD Shamli, Muzaffar Nagar)",
+    "agency": "IGL",
+    "stage": "under implementation",
+    "tpc": 670
+  },
+  {
+    "n": 56,
+    "name": "APGDC Pradesh Gas Distribution Project --- or nodal agency",
+    "agency": null,
+    "stage": "under implementation",
+    "tpc": 1003
+  },
+  {
+    "n": 57,
+    "name": "MR-II (tankages facility) for new tank farm at MR-II plot",
+    "agency": "HPCL",
+    "stage": "under implementation",
+    "tpc": 1127
+  },
+  {
+    "n": 58,
+    "name": "Tankage -A & B for Visakh Refinery Modernisation Project",
+    "agency": "HPCL",
+    "stage": "under implementation",
+    "tpc": 394
+  },
+  {
+    "n": 59,
+    "name": "Extension of Visakh- Vijayawada- Secunderabad Pipeline (VVSPL) from Vijayawada to Dharmapuri and construction of marketing terminal at Dharmapuri",
+    "agency": "HPCL",
+    "stage": "under implementation",
+    "tpc": 2677
+  },
+  {
+    "n": 60,
+    "name": "Hassan Cherlapalli LPG Pipe Line (HCPL)",
+    "agency": "HPCL",
+    "stage": "under implementation",
+    "tpc": 2166
+  },
+  {
+    "n": 61,
+    "name": "Mundra Delhi Pipe Line (MDPL) capacity Expansion & Palanpur Vadodara Pipeline extension",
+    "agency": "HPCL",
+    "stage": "under implementation",
+    "tpc": 1689
+  },
+  {
+    "n": 62,
+    "name": "Uran Chakkan LPG pipe line",
+    "agency": "HPCL",
+    "stage": "under implementation",
+    "tpc": 723
+  },
+  {
+    "n": 63,
+    "name": "Construction of 80,000 MT LPG cavern at Mangalore",
+    "agency": "HPCL",
+    "stage": "under implementation",
+    "tpc": 854
+  },
+  {
+    "n": 64,
+    "name": "Construction of new depot at Hissar Project --- **FY20\u2013FY25** **(Rs crore)",
+    "agency": "HPCL",
+    "stage": "under implementation",
+    "tpc": 255
+  },
+  {
+    "n": 65,
+    "name": "Meerut Revamping Project",
+    "agency": "HPCL",
+    "stage": "under implementation",
+    "tpc": 155
+  },
+  {
+    "n": 66,
+    "name": "To lay, build and operate CGD network in the geographical area of Jind \u2013 Sonipat",
+    "agency": "HPCL",
+    "stage": "under implementation",
+    "tpc": 520
+  },
+  {
+    "n": 67,
+    "name": "5 MMTPA LNG regasification terminal at Chhara, Gujarat JV Shapoorji Energy Pvt Ltd",
+    "agency": "HPCL",
+    "stage": "under implementation",
+    "tpc": 4293
+  },
+  {
+    "n": 68,
+    "name": "Hyderabad, JV Bhagyanagar Gas Ltd JV - CGD Vijayawada and Kakinada CGD Project",
+    "agency": null,
+    "stage": "under implementation",
+    "tpc": 750
+  },
+  {
+    "n": 69,
+    "name": "Indore, Ujjain and JV Aavantika Gas JV - CGD Gwalior CGD Project",
+    "agency": null,
+    "stage": "under implementation",
+    "tpc": 865
+  },
+  {
+    "n": 70,
+    "name": "Kolhapur CGD JV Project",
+    "agency": "OIL",
+    "stage": "under implementation",
+    "tpc": 307
+  },
+  {
+    "n": 71,
+    "name": "Ambala-Kurukshetra JV CGD Project",
+    "agency": "OIL",
+    "stage": "under implementation",
+    "tpc": 334
+  },
+  {
+    "n": 72,
+    "name": "East Godavari and JV Godavari Gas Pvt Ltd JV - CGD West Godavari CGD Project",
+    "agency": null,
+    "stage": "under implementation",
+    "tpc": 468
+  },
+  {
+    "n": 73,
+    "name": "Integrated Fuel Farm JV Mumbai Facility Project at CSIA, Santacruz Airport",
+    "agency": null,
+    "stage": "under implementation",
+    "tpc": 370
+  },
+  {
+    "n": 74,
+    "name": "Additional crude tanks (7 nos.) at Paradip Refinery",
+    "agency": "IOCL",
+    "stage": "under implementation",
+    "tpc": 371
+  },
+  {
+    "n": 75,
+    "name": "HSD tanks (3nos) at Paradip (Paradip Hyderabad Project --- **FY20\u2013FY25** **(Rs crore)** Interface job at Paradip Refinery)",
+    "agency": "IOCL",
+    "stage": "under implementation",
+    "tpc": 140
+  },
+  {
+    "n": 76,
+    "name": "Creating infrastructure facilities at Gujarat Refinery & Dumad for Solapur (KAhSPL) Pipeline",
+    "agency": "IOCL",
+    "stage": "under implementation",
+    "tpc": 355
+  },
+  {
+    "n": 77,
+    "name": "Creating infrastructure facilities for shifting of TTL facilities for LMW and HMW LAB Products from Gujarat Refinery to Dumad",
+    "agency": "IOCL",
+    "stage": "under implementation",
+    "tpc": 114
+  },
+  {
+    "n": 78,
+    "name": "Additional storage tanks at Paradip",
+    "agency": "IOCL",
+    "stage": "under implementation",
+    "tpc": 462
+  },
+  {
+    "n": 79,
+    "name": "Infrastructure development to facilitate import of grid power at 220 KV, Gujarat",
+    "agency": "IOCL",
+    "stage": "under implementation",
+    "tpc": 191
+  },
+  {
+    "n": 80,
+    "name": "Infrastructure development to facilitate import of grid power at 220 KV, Mathura",
+    "agency": "IOCL",
+    "stage": "under implementation",
+    "tpc": 236
+  },
+  {
+    "n": 81,
+    "name": "Infrastructure development to facilitate import of grid power at 220 KV level, BR",
+    "agency": "IOCL",
+    "stage": "under implementation",
+    "tpc": 148
+  },
+  {
+    "n": 82,
+    "name": "Infrastructure development to facilitate import of grid Project --- **FY20\u2013FY25** **(Rs crore)** power at 220 KV, Panipat",
+    "agency": "IOCL",
+    "stage": "under implementation",
+    "tpc": 199
+  },
+  {
+    "n": 83,
+    "name": "Ennore Trichy Madurai LPG Pipeline",
+    "agency": "IOCL",
+    "stage": "under implementation",
+    "tpc": 711
+  },
+  {
+    "n": 84,
+    "name": "Paradip - Hyderabad Pipeline",
+    "agency": "IOCL",
+    "stage": "under implementation",
+    "tpc": 3338
+  },
+  {
+    "n": 85,
+    "name": "Augmentation of PHDPL and its extension up to Patna and Muzaffarpur",
+    "agency": "IOCL",
+    "stage": "under implementation",
+    "tpc": 3028
+  },
+  {
+    "n": 86,
+    "name": "Koyali - Pipeline",
+    "agency": "IOCL",
+    "stage": "under implementation",
+    "tpc": 1945
+  },
+  {
+    "n": 87,
+    "name": "Gas Pipeline",
+    "agency": "IOCL",
+    "stage": "under implementation",
+    "tpc": 6025
+  },
+  {
+    "n": 88,
+    "name": "Augmentation of Chennai Trichy Madurai Pipeline",
+    "agency": "IOCL",
+    "stage": "under implementation",
+    "tpc": 228
+  },
+  {
+    "n": 89,
+    "name": "Dahej-Koyali Refinery Natural Gas Pipeline",
+    "agency": "IOCL",
+    "stage": "under implementation",
+    "tpc": 315
+  },
+  {
+    "n": 90,
+    "name": "Augmentation of MTPL and its extension up to Lucknow and Kanpur",
+    "agency": "IOCL",
+    "stage": "under implementation",
+    "tpc": 676
+  },
+  {
+    "n": 91,
+    "name": "Paradip-Somnathpur-Haldia Pipeline",
+    "agency": "IOCL",
+    "stage": "under implementation",
+    "tpc": 1298
+  },
+  {
+    "n": 92,
+    "name": "Pipeline in H-B section of PHBPL and Conversion of existing 18\u201d twin pipelines in Project --- **FY20\u2013FY25** **(Rs crore)** H-B section from crude to Product & Gas service",
+    "agency": "OIL",
+    "stage": "under implementation",
+    "tpc": 3696
+  },
+  {
+    "n": 93,
+    "name": "CBR - Trichy Pipeline",
+    "agency": "IOCL",
+    "stage": "under implementation",
+    "tpc": 124
+  },
+  {
+    "n": 94,
+    "name": "Jaipur\u2013 Panipat Naphtha Pipeline along with augmentation of Koyali- Sanganer Pipeline, KSPL",
+    "agency": "IOCL",
+    "stage": "under implementation",
+    "tpc": 888
+  },
+  {
+    "n": 95,
+    "name": "Motihari - Amlekhganj (Nepal) Pipeline",
+    "agency": "IOCL",
+    "stage": "under implementation",
+    "tpc": 324
+  },
+  {
+    "n": 96,
+    "name": "Branch pipeline from Patna to Motihari and Baitalpur on Barauni\u2013 Kanpur Pipeline",
+    "agency": "IOCL",
+    "stage": "under implementation",
+    "tpc": 729
+  },
+  {
+    "n": 97,
+    "name": "Kandla Gorakhpur Pipeline, LPG pipeline (KGPL)",
+    "agency": "IOCL",
+    "stage": "under implementation",
+    "tpc": 10088
+  },
+  {
+    "n": 98,
+    "name": "CGD projects by",
+    "agency": "IOCL",
+    "stage": "under implementation",
+    "tpc": 13873
+  },
+  {
+    "n": 99,
+    "name": "Construction of new grass root POL Terminal at Malkapur, Telangana on PHPL",
+    "agency": "IOCL",
+    "stage": "under implementation",
+    "tpc": 611
+  },
+  {
+    "n": 100,
+    "name": "Construction of grass root pol top at Asanur, Tamil Nadu capacity of 80,870 KL",
+    "agency": "IOCL",
+    "stage": "under implementation",
+    "tpc": 466
+  },
+  {
+    "n": 101,
+    "name": "Construction of additional facilities at Ahmednagar Project --- **FY20\u2013FY25** **(Rs crore)",
+    "agency": "IOCL",
+    "stage": "under implementation",
+    "tpc": 273
+  },
+  {
+    "n": 102,
+    "name": "Construction of new grass root POL terminal at Atchutapuram with 74.1 TKL tankage and 16 bay TLF",
+    "agency": "IOCL",
+    "stage": "under implementation",
+    "tpc": 466
+  },
+  {
+    "n": 103,
+    "name": "Augmentation of facilities at Baitalpur Depot for facilitating its conversion to pipeline terminal on Patna- Pipeline",
+    "agency": "IOCL",
+    "stage": "under implementation",
+    "tpc": 319
+  },
+  {
+    "n": 104,
+    "name": "Construction of depot at Guntakal, AP with 51.31 TKL tankage and 8 bays TLF with TW unloading siding",
+    "agency": "IOCL",
+    "stage": "under implementation",
+    "tpc": 385
+  },
+  {
+    "n": 105,
+    "name": "Modern process machinery for tankage of 3050 KL and allied facilities at Paharpur, Kolkata",
+    "agency": "IOCL",
+    "stage": "under implementation",
+    "tpc": 153
+  },
+  {
+    "n": 106,
+    "name": "Construction of additional facilities at Manmad",
+    "agency": "IOCL",
+    "stage": "under implementation",
+    "tpc": 221
+  },
+  {
+    "n": 107,
+    "name": "Construction of grass root POL terminal at Motihari, Bihar",
+    "agency": "IOCL",
+    "stage": "under implementation",
+    "tpc": 522
+  },
+  {
+    "n": 108,
+    "name": "Construction of additional facilities at Ratlam Terminal Project --- **FY20\u2013FY25** **(Rs crore)",
+    "agency": "IOCL",
+    "stage": "under implementation",
+    "tpc": 236
+  },
+  {
+    "n": 109,
+    "name": "Development of facilities at Moinarband (Silchar), Cachar, Assam as resitement of Ramnagar Depot, with 30 TKL tankage and 8 bays TLF",
+    "agency": "IOCL",
+    "stage": "under implementation",
+    "tpc": 502
+  },
+  {
+    "n": 110,
+    "name": "Construction of additional facilities at Solapur",
+    "agency": "IOCL",
+    "stage": "under implementation",
+    "tpc": 361
+  },
+  {
+    "n": 111,
+    "name": "Modern process machinery for 9,360 KL tankage and allied facilities at Trombay",
+    "agency": "IOCL",
+    "stage": "under implementation",
+    "tpc": 137
+  },
+  {
+    "n": 112,
+    "name": "Construction of additional 94,000 KL tankages, 24 bays TLF & allied facilities at Vijayawada terminal",
+    "agency": "IOCL",
+    "stage": "under implementation",
+    "tpc": 316
+  },
+  {
+    "n": 113,
+    "name": "Revamping of facilities at Vizag terminal",
+    "agency": "IOCL",
+    "stage": "under implementation",
+    "tpc": 355
+  },
+  {
+    "n": 114,
+    "name": "Capacity augmentation of Kandla LPG import terminal from 0.6 to 2.5 MMTPA",
+    "agency": "IOCL",
+    "stage": "under implementation",
+    "tpc": 588
+  },
+  {
+    "n": 115,
+    "name": "LPG import facilities at Paradip",
+    "agency": "IOCL",
+    "stage": "under implementation",
+    "tpc": 690
+  },
+  {
+    "n": 116,
+    "name": "CGD Allahabad JV Project --- **FY20\u2013FY25** **(Rs crore)",
+    "agency": "IOCL",
+    "stage": "under implementation",
+    "tpc": 250
+  },
+  {
+    "n": 117,
+    "name": "CGD Chandigarh JV",
+    "agency": "IOCL",
+    "stage": "under implementation",
+    "tpc": 450
+  },
+  {
+    "n": 118,
+    "name": "CGD Ernakulam JV",
+    "agency": "IOCL",
+    "stage": "under implementation",
+    "tpc": 437
+  },
+  {
+    "n": 119,
+    "name": "CGD Panipat JV",
+    "agency": "IOCL",
+    "stage": "under implementation",
+    "tpc": 170
+  },
+  {
+    "n": 120,
+    "name": "CGD USN JV",
+    "agency": "IOCL",
+    "stage": "under implementation",
+    "tpc": 135
+  },
+  {
+    "n": 121,
+    "name": "CGD Dharwad JV",
+    "agency": "IOCL",
+    "stage": "under implementation",
+    "tpc": 178
+  },
+  {
+    "n": 122,
+    "name": "CGD South Goa JV",
+    "agency": "IOCL",
+    "stage": "under implementation",
+    "tpc": 208
+  },
+  {
+    "n": 123,
+    "name": "CGD Bulandshahar JV",
+    "agency": "IOCL",
+    "stage": "under implementation",
+    "tpc": 178
+  },
+  {
+    "n": 124,
+    "name": "Mehsana-Bhatinda JV company Natural Gas Pipeline (MBPL) & Natural Gas Pipeline (BJSPL)",
+    "agency": "GSPL",
+    "stage": "under implementation",
+    "tpc": 6391
+  },
+  {
+    "n": 125,
+    "name": "Mallavaram- JV company Bhopal-Bhilwara-Vijaypur Natural Gas Pipeline",
+    "agency": "GSPL",
+    "stage": "under implementation",
+    "tpc": 1019
+  },
+  {
+    "n": 126,
+    "name": "Upgradation project (Phase-II) for enhancement of pumping capacity of Barauni-Bongaigaon-Guwahati sector of Naharkatiya-Barauni",
+    "agency": "OIL",
+    "stage": "under implementation",
+    "tpc": 572
+  },
+  {
+    "n": 127,
+    "name": "Pipeline Rehabilitation Project of 575 km (Phase-I) Project --- **FY20\u2013FY25** **(Rs crore)",
+    "agency": "OIL",
+    "stage": "under implementation",
+    "tpc": 406
+  },
+  {
+    "n": 128,
+    "name": "Bagjhan - Madhuban Gas Pipeline Project",
+    "agency": "OIL",
+    "stage": "under implementation",
+    "tpc": 225
+  },
+  {
+    "n": 129,
+    "name": "Pipeline Replacement Project-V",
+    "agency": "ONGC",
+    "stage": "under implementation",
+    "tpc": 766
+  },
+  {
+    "n": 130,
+    "name": "Pipeline Network Project Geleki",
+    "agency": "ONGC",
+    "stage": "under implementation",
+    "tpc": 265
+  },
+  {
+    "n": 131,
+    "name": "Small Scale LNG Private sector Petronet LNG",
+    "agency": null,
+    "stage": "under implementation",
+    "tpc": 130
+  },
+  {
+    "n": 132,
+    "name": "CGD - Maharashtra Natural Gas Limited (MNGL) JV Maharashtra JV - CGD Natural Gas (MNGL)",
+    "agency": null,
+    "stage": "under implementation",
+    "tpc": 5185
+  },
+  {
+    "n": 133,
+    "name": "CGD - CUGL JV CUGL JV - CGD **Projects under development",
+    "agency": null,
+    "stage": "under implementation",
+    "tpc": 913
+  },
+  {
+    "n": 134,
+    "name": "Multiproduct pipeline from Irugur to Devangonthi",
+    "agency": "BPCL",
+    "stage": "under implementation",
+    "tpc": 678
+  },
+  {
+    "n": 135,
+    "name": "Multiproduct pipeline from Krishnapatnam to Hyderabad",
+    "agency": "BPCL",
+    "stage": "under implementation",
+    "tpc": 1286
+  },
+  {
+    "n": 136,
+    "name": "Completion of breakwater at Dabhol, Maharashtra",
+    "agency": null,
+    "stage": "under implementation",
+    "tpc": 1047
+  },
+  {
+    "n": 137,
+    "name": "Angul-Srikakulam Pipeline",
+    "agency": "GAIL",
+    "stage": "under implementation",
+    "tpc": 2658
+  },
+  {
+    "n": 138,
+    "name": "Dhamra-Haldia Pipeline",
+    "agency": "GAIL",
+    "stage": "under implementation",
+    "tpc": 1260
+  },
+  {
+    "n": 139,
+    "name": "Langtala-Bhilwara Pipeline",
+    "agency": "GAIL",
+    "stage": "under implementation",
+    "tpc": 2960
+  },
+  {
+    "n": 140,
+    "name": "North East Gas Grid Project JV Indradhanush Gas Grid (IGGL) Project --- **FY20\u2013FY25** **(Rs crore)",
+    "agency": null,
+    "stage": "under implementation",
+    "tpc": 9265
+  },
+  {
+    "n": 141,
+    "name": "CGD project (Kaithal) JV Indraprastha JV - CGD",
+    "agency": "IGL",
+    "stage": "under implementation",
+    "tpc": 365
+  },
+  {
+    "n": 142,
+    "name": "Muzaffarpur Gorakhpur LPG link pipeline",
+    "agency": "IOCL",
+    "stage": "under implementation",
+    "tpc": 1025
+  },
+  {
+    "n": 143,
+    "name": "from Paradip to Numaligarh",
+    "agency": "OIL",
+    "stage": "under implementation",
+    "tpc": 7784
+  },
+  {
+    "n": 144,
+    "name": "Product pipeline from Numaligarh to Siliguri",
+    "agency": "NRL",
+    "stage": "under implementation",
+    "tpc": 2444
+  },
+  {
+    "n": 145,
+    "name": "Two LNG storage Private sector Petronet LNG Limited tanks at Dahej LNG Terminal",
+    "agency": null,
+    "stage": "under implementation",
+    "tpc": 1200
+  },
+  {
+    "n": 146,
+    "name": "LNG terminal at Private sector Petronet LNG Gopalpur",
+    "agency": null,
+    "stage": "under implementation",
+    "tpc": 1500
+  },
+  {
+    "n": 147,
+    "name": "LNG terminal at Private Sector Petronet LNG Limited Krishnapattam (PLL 26% equity participation participation) **Projects in conceptualisation stage",
+    "agency": "BGRL",
+    "stage": "under implementation",
+    "tpc": 1750
+  },
+  {
+    "n": 148,
+    "name": "Mumbai Jharsuguda Pipeline",
+    "agency": "GAIL",
+    "stage": "conceptualisation",
+    "tpc": 10117
+  },
+  {
+    "n": 149,
+    "name": "Guwahati-Silchar-Imphal Pipeline (GSIPL)",
+    "agency": "IOCL",
+    "stage": "conceptualisation",
+    "tpc": 1784
+  },
+  {
+    "n": 150,
+    "name": "Augmentation of SMPL",
+    "agency": "IOCL",
+    "stage": "conceptualisation",
+    "tpc": 8252
+  },
+  {
+    "n": 151,
+    "name": "Mathura/Tundla-Aonla Pipeline Project --- **FY20\u2013FY25** **(Rs crore)",
+    "agency": "IOCL",
+    "stage": "conceptualisation",
+    "tpc": 580
+  },
+  {
+    "n": 152,
+    "name": "Link pipeline from Hyderabad to Solapur via Gulberga",
+    "agency": "IOCL",
+    "stage": "conceptualisation",
+    "tpc": 1750
+  },
+  {
+    "n": 153,
+    "name": "Branch pipeline on PRRPL to Meramandali CUF",
+    "agency": "IOCL",
+    "stage": "conceptualisation",
+    "tpc": 113
+  },
+  {
+    "n": 154,
+    "name": "Extension of CTMPL from Sankari to Irugur",
+    "agency": "IOCL",
+    "stage": "conceptualisation",
+    "tpc": 0
+  },
+  {
+    "n": 155,
+    "name": "Hyderabad Ramagundam Pipeline",
+    "agency": "IOCL",
+    "stage": "conceptualisation",
+    "tpc": 0
+  },
+  {
+    "n": 156,
+    "name": "Mumbai ATF pipeline",
+    "agency": "IOCL",
+    "stage": "conceptualisation",
+    "tpc": 150
+  },
+  {
+    "n": 157,
+    "name": "Replacement of existing offshore pipeline and PLEM at Vadinar",
+    "agency": "IOCL",
+    "stage": "conceptualisation",
+    "tpc": 1167
+  },
+  {
+    "n": 158,
+    "name": "Pipeline replacement Project - Phase-VII",
+    "agency": "ONGC",
+    "stage": "conceptualisation",
+    "tpc": 1009
+  },
+  {
+    "n": 159,
+    "name": "Pipeline replacement of RDS & Satellite Field of Assam asset",
+    "agency": "ONGC",
+    "stage": "conceptualisation",
+    "tpc": 160
+  },
+  {
+    "n": 160,
+    "name": "Construction of Strategic Petroleum Reserve of 4MMT capacity at Chandikhol, Odisha",
+    "agency": "ISPRL",
+    "stage": "conceptualisation",
+    "tpc": 6129
+  },
+  {
+    "n": 161,
+    "name": "Construction of strategic petroleum reserve of 2.5MMT capacity at Padur, Karnataka Project --- **FY20\u2013FY25** **(Rs crore)",
+    "agency": "ISPRL",
+    "stage": "conceptualisation",
+    "tpc": 4622
+  },
+  {
+    "n": 162,
+    "name": "Construction of SPM and 100 km pipeline from Paradip to Chandikhol",
+    "agency": "ISPRL",
+    "stage": "conceptualisation",
+    "tpc": 3310
+  },
+  {
+    "n": 163,
+    "name": "Construction of SPM and associated pipeline at Padur **255,179",
+    "agency": "ISPRL",
+    "stage": "conceptualisation",
+    "tpc": 1691
+  }
+]

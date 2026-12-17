@@ -34,6 +34,9 @@ export type Taxonomy = {
   hard_exclude: string[];
   global_boost: KeywordBag;
   watchlists: Record<string, string[]>;
+  competition: {
+    focus: { id: string; label: string; phrases: string[] }[];
+  };
   trade_hs_codes: { code: string; label: string }[];
 };
 
