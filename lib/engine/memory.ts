@@ -90,6 +90,7 @@ export type FeedQuery = {
 };
 
 function fixtureUrl(row: { source_key: string; external_id: string; payload: Record<string, unknown> }): string {
+  if (typeof row.payload.url === "string" && row.payload.url.startsWith("https://")) return row.payload.url;
   return `https://sources.pumpradar.local/${row.source_key}/${encodeURIComponent(row.external_id)}`;
 }
 

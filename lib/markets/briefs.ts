@@ -69,6 +69,7 @@ export const industryBriefs: MarketBrief[] = [
     ],
     quarter: [
       { text: "FY27 (April–June) exports of chemicals and allied products were about Rs 54,764.75 crore (US$ 5.77 billion). IBEF does not print a full industry production figure for the quarter.", source: "IBEF chemicals presentation", href: chemicalsDeck, impact: "Exports are still printing, so plants are loading out. There is no production quarter to resize the year on. Keep the FY28 output path as the volume case." },
+      { text: "April 2026: major chemical production was 979.2 thousand metric tonnes, and petrochemical production was 1,565.6 thousand metric tonnes.", source: "IBEF chemicals presentation", href: chemicalsDeck, impact: "This is one month of output, not a resized year. Keep the FY28 path as the volume case." },
     ],
     forecast: [
       { text: "IBEF projects US$ 300 billion by 2028 and Rs 86,03,000 crore (US$ 1 trillion) by 2040. Chemicals and petrochemicals demand is expected to nearly triple by 2040.", source: "IBEF chemicals industry", href: chemicals, impact: "The usable forecast is US$ 300 billion and 18,109 MMT by FY28. The 2040 tripling is too far to book as this year’s demand. Package calls off the FY28 step." },

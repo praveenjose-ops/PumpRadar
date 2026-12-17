@@ -199,18 +199,25 @@ export async function buildIndustryDeck(): Promise<Buffer> {
   });
   const releases = [
     {
-      tag: "NEW RELEASE · WATER",
-      name: "ProMinent beta/X",
-      url: "https://www.prominentindia.com/en/Company/Company/Press/diaphragm-metering-pump-beta-x.html",
-      when: "February 2025",
-      body: "Diaphragm metering pump. They call it simplicity: set litres per hour on a click wheel, precision ±1%, turndown 1:1000, 10 ml/h to 50 l/h, with a PFAS-free variant.",
+      tag: "NEW RELEASE · HYGIENIC",
+      name: "NETZSCH TORNADO T3",
+      url: "https://pumps-systems.netzsch.com/en/news/2026/tornado-r-t3-new-rotary-lobe-pump-for-hygienic-applications",
+      when: "1 December 2026",
+      body: "Hygienic rotary lobe pump for food, pharmaceutical and process duties. Netzsch states full service in place, front-loading seals, and differential pressure up to 16 bar. Now available worldwide.",
     },
     {
-      tag: "NEW RELEASE · CHEMICAL, PHARMA",
-      name: "NETZSCH NEMO MY",
-      url: "https://pumps-systems.netzsch.com/en-IN/blog/2025/hermetically-sealed-cost-effective-innovative-upgrade-for-nemo-r-progressing-cavity-pumps",
-      when: "17 February 2025",
-      body: "Magnetically coupled progressing cavity pump for chemical, battery and pharmaceutical slurries. Hermetic seal, no mechanical-seal service, up to 20,000 cps, ATEX.",
+      tag: "NEW RELEASE · HYGIENIC",
+      name: "Alfa Laval MaxiLobe",
+      url: "https://www.alfalaval.com/media/news/2026/alfa-laval-launches-new-maxilobe-rotary-lobe-pumps-for-higher-efficiency-and-uptime-with-lower-total-cost-of-ownership/",
+      when: "13 October 2026",
+      body: "MaxiLobe and MaxiLobe UltraPure rotary lobe pumps for hygienic and high-purity duty. Alfa Laval states at least 5% higher flow than the equivalent SRU model under defined conditions.",
+    },
+    {
+      tag: "NEW RELEASE · FOOD",
+      name: "LEWA hygienic portfolio",
+      url: "https://engineerlive.com/lewa-launches-full-hygienic-flow-technologies-portfolio/",
+      when: "17 September 2026",
+      body: "LEWA launched a hygienic flow portfolio for food and beverage, including diaphragm metering pumps and lobe, progressing-cavity and twin-screw pumps.",
     },
     {
       tag: "NEW RELEASE · CHEMICAL",
@@ -218,13 +225,6 @@ export async function buildIndustryDeck(): Promise<Buffer> {
       url: "https://www.seepex.com/en/always-inspection-ready-seepex-launches-smart-joint-access/",
       when: "29 January 2026",
       body: "Progressive cavity pump for viscous, abrasive and chemical media. A large opening reaches both joints. They state stable flow for shear-sensitive product.",
-    },
-    {
-      tag: "NEW RELEASE · WATER",
-      name: "Grundfos DDA SMART",
-      url: "https://www.linkedin.com/feed/update/urn:li:activity:7376186137331269632",
-      when: "Grundfos post, 23 Sep 2025",
-      body: "Digital dosing for antiscalants, disinfectants and pH correctors. They state turndown up to 1:3000, FlowControl, and Modbus.",
     },
   ];
   const duties = [
