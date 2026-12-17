@@ -1,6 +1,6 @@
 # PumpRadar - Positive Displacement (PD) pump relevance taxonomy
 # taxonomy_version increments on every edit; enrichments store it for re-scoring.
-taxonomy_version: 1.0.0
+taxonomy_version: 1.1.0
 updated: 2026-12-17
 
 # ---------------------------------------------------------------
@@ -17,6 +17,8 @@ scoring:
   max_score: 100
   min_alert_score: 80
   min_feed_score: 40
+  # Same blend already stated in this file and in .cursor/rules/scoring.mdc.
+  final_blend: { rule: 0.4, llm: 0.6 }
   stage_bonus:            # earlier = more time to get specified
     announced: 5
     approvals: 10         # EC / CTE granted
@@ -174,6 +176,19 @@ global_boost:
 # ---------------------------------------------------------------
 watchlists:
   competitors: [Milton Roy, ProMinent, Grundfos dosing, LEWA, Netzsch, Seepex, Alfa Laval, SPX Flow, Wilden, Graco, Verder, Viking Pump, Roper, Tushaco, Sandur, Ashoka Pumps]
+
+# Competitor news is shown only when it matches one focus, first match wins.
+competition:
+  focus:
+    - id: product_introduction
+      label: New product introductions
+      phrases: [introduces, introduction, new product, unveils, launches]
+    - id: release
+      label: New releases
+      phrases: [releases, new model, new series, now available]
+    - id: win
+      label: New wins
+      phrases: [ships, shipped, wins, awarded, supplied, named, installed, specified]
   epc_and_licensors: [Engineers India, L&T Energy Hydrocarbon, Tata Projects, Thermax, VA Tech Wabag, Ion Exchange, Toyo Engineering, Technip Energies, Jacobs, Worley]
   psu_buyers: [IOCL, BPCL, HPCL, ONGC, GAIL, NTPC, Coal India, NMDC, SAIL, NALCO]
 
