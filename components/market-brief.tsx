@@ -41,7 +41,14 @@ export function MarketBriefView({
 }) {
   return (
     <main>
-      <h1 className="text-2xl font-semibold">{title}</h1>
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <h1 className="text-2xl font-semibold">{title}</h1>
+        {basePath === "/industries" ? (
+          <a className="w-full rounded-md border border-slate-900 bg-slate-900 px-3 py-3 text-center text-sm text-white sm:w-auto" href="/industries/pptx">
+            PowerPoint summary, 3 slides
+          </a>
+        ) : null}
+      </div>
       <p className="mt-1 max-w-3xl text-sm text-slate-600">{intro}</p>
       <div className="mt-4 flex flex-wrap gap-2">
         {briefs.map((brief) => (

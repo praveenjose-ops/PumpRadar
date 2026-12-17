@@ -9,7 +9,7 @@ export default async function IndustriesPage({ searchParams }: { searchParams: P
   return (
     <MarketBriefView
       title="Industries"
-      intro="Segment notes taken from India Brand Equity Foundation pages. Amounts are quoted as IBEF printed them, in rupees and US dollars. Where a quarter or a market size is missing, the note says so."
+      intro="Segment notes taken from India Brand Equity Foundation pages. Amounts are quoted as IBEF printed them. The PowerPoint turns all nine industries into a three-slide summary for an IDEX pump discussion."
       briefs={industryBriefs}
       basePath="/industries"
       active={active}

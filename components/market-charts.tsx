@@ -27,7 +27,7 @@ function Bars({ chart }: { chart: Extract<MarketChart, { kind: "bars" }> }) {
                 background: fills[index % fills.length],
               }}
             />
-            <p className="mt-2 text-center text-xs leading-tight text-slate-600">{point.label}</p>
+            <p className="mt-2 break-words text-center text-xs leading-tight text-slate-600">{point.label}</p>
           </div>
         ))}
       </div>

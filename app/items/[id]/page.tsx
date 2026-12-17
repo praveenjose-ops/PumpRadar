@@ -15,7 +15,7 @@ export default async function ItemPage({ params }: { params: Promise<{ id: strin
         <p className="text-sm text-slate-500">{item.kind} · {item.sourceKey}</p>
         <h1 className="mt-1 text-2xl font-semibold">{item.title}</h1>
         <p className="mt-3 whitespace-pre-wrap text-slate-800">{item.body}</p>
-        <dl className="mt-4 grid grid-cols-2 gap-2 text-sm">
+        <dl className="mt-4 grid grid-cols-1 gap-2 text-sm sm:grid-cols-2">
           <dt>Organisation</dt><dd>{item.org ?? "—"}</dd>
           <dt>State</dt><dd>{item.state ?? "—"}</dd>
           <dt>Value</dt><dd>{item.valueInrCrore ?? "—"} crore {item.sourceValue ? `(${item.sourceValue})` : ""}</dd>
