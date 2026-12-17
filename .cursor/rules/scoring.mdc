@@ -1,0 +1,23 @@
+---
+description: PD pump relevance scoring. Weights come from taxonomy/pd-taxonomy.yaml and must not be changed in code.
+alwaysApply: true
+---
+
+# PumpRadar scoring
+
+Source of truth: `taxonomy/pd-taxonomy.yaml`. Store `taxonomy_version` on every enrichment.
+
+```
+rule_score = min(100, sector_weight * (sum of matched keyword weights) + stage_bonus + value_bonus)
+final_score = 0.4 * rule_score + 0.6 * llm_relevance
+```
+
+- Keyword weights: strong 25, medium 12, weak 5. Count each keyword once.
+- Match case-insensitive, on word boundaries, singular/plural tolerant.
+- Negative keywords subtract. The taxonomy does not set the penalty. Do not invent one.
+- Any `hard_exclude` match caps the score at 10. The taxonomy does not say whether that cap is applied to `rule_score` or `final_score`. Do not pick one in code until that is decided.
+- `min_alert_score` is 80. `min_feed_score` is 40.
+- Stage bonuses and INR-crore value bonuses are only those listed in the taxonomy.
+- HS 841320 is monitor-only and is excluded from the PD trend.
+
+Do not bypass CAPTCHAs. Do not add shipment-level trade data, CRM sync, contact enrichment, or a mobile app in v1.

@@ -1,0 +1,185 @@
+# PumpRadar - Positive Displacement (PD) pump relevance taxonomy
+# taxonomy_version increments on every edit; enrichments store it for re-scoring.
+taxonomy_version: 1.0.0
+updated: 2026-12-17
+
+# ---------------------------------------------------------------
+# Scoring model (rule score, 0-100)
+#   rule_score = min(100, sector_weight * (sum of matched keyword weights) + stage_bonus + value_bonus)
+#   - keyword weights: strong=25, medium=12, weak=5 (each keyword counted once)
+#   - negative keywords subtract; any "hard_exclude" match caps score at 10
+#   - final_score = 0.4 * rule_score + 0.6 * llm_relevance (see .cursor/rules)
+# Matching: case-insensitive, word-boundary, singular/plural tolerant.
+# Hindi/regional terms can be added under keywords.<level> as plain strings.
+# ---------------------------------------------------------------
+scoring:
+  keyword_weights: { strong: 25, medium: 12, weak: 5 }
+  max_score: 100
+  min_alert_score: 80
+  min_feed_score: 40
+  stage_bonus:            # earlier = more time to get specified
+    announced: 5
+    approvals: 10         # EC / CTE granted
+    feed_design: 15       # FEED, consultant appointed
+    epc_award: 20         # EPC/packager selection = best window
+    tender_open: 20
+    construction: 8
+    commissioning: 0
+  value_bonus_inr_crore:  # project or tender value
+    - { min: 0,    max: 5,      bonus: 0 }
+    - { min: 5,    max: 50,     bonus: 3 }
+    - { min: 50,   max: 500,    bonus: 6 }
+    - { min: 500,  max: 999999, bonus: 10 }
+
+# Pump-type master list (ids referenced by application groups)
+pump_types:
+  metering_diaphragm:  { label: "Metering pump - hydraulic/mechanical diaphragm", standards: ["API 675"] }
+  metering_plunger:    { label: "Metering pump - plunger/packed", standards: ["API 675"] }
+  solenoid_dosing:     { label: "Solenoid/electronic dosing pump" }
+  aodd:                { label: "Air-operated double diaphragm (AODD)" }
+  aodd_ptfe:           { label: "AODD - PTFE/PFA high purity" }
+  progressive_cavity:  { label: "Progressive cavity (PC)" }
+  lobe:                { label: "Rotary lobe" }
+  gear_internal:       { label: "Internal gear" }
+  gear_external:       { label: "External gear" }
+  screw:               { label: "Screw (twin/triple)", standards: ["API 676"] }
+  vane:                { label: "Sliding vane" }
+  peristaltic:         { label: "Peristaltic/hose" }
+  bellows:             { label: "Bellows pump (high purity)" }
+  piston_reciprocating:{ label: "Reciprocating piston/plunger (high pressure)", standards: ["API 674"] }
+
+# ---------------------------------------------------------------
+# Application groups
+# sector_weight: multiplier 0.5-1.5 reflecting PD fit and deal size
+# ---------------------------------------------------------------
+application_groups:
+
+  - id: water_effluent_dosing
+    label: "Water and effluent treatment - chemical dosing"
+    sector_weight: 1.2
+    pump_types: [metering_diaphragm, solenoid_dosing, peristaltic, progressive_cavity]
+    typical_value_band: "INR 2-50 lakh per package"
+    buyer_roles: [municipal corp, jal board, EPC water, ETP/STP packager, consultant]
+    keywords:
+      strong: [dosing pump, dosing system, dosing skid, chemical dosing, metering pump, chlorine dosing, hypo dosing, sodium hypochlorite, polyelectrolyte dosing, coagulant dosing, antiscalant dosing, ZLD]
+      medium: [STP, ETP, CETP, WTP, sewage treatment plant, effluent treatment plant, water treatment plant, RO plant, desalination, sludge dewatering, polymer preparation, alum dosing, lime dosing, pH correction, MBR, SBR]
+      weak: [water supply scheme, AMRUT, Jal Jeevan Mission, Namami Gange, recycling plant, cooling tower treatment]
+    negative: [borewell, submersible pump, handpump, pipeline laying only, civil works only, vertical turbine pump, raw water intake pump]
+
+  - id: refinery_chemical_injection
+    label: "Refinery, petrochemical and pipeline chemical injection"
+    sector_weight: 1.5
+    pump_types: [metering_diaphragm, metering_plunger, piston_reciprocating, screw, gear_external]
+    typical_value_band: "INR 10 lakh-5 crore per package (API)"
+    buyer_roles: [refinery, PSU oil company, licensor, EPC (EIL, L&T, Tata Projects), skid packager]
+    keywords:
+      strong: [chemical injection package, chemical injection skid, corrosion inhibitor injection, API 675, API 676, API 674, methanol injection, demulsifier injection, antifoam injection, odorant injection, mercaptan dosing, catalyst injection]
+      medium: [refinery expansion, refinery upgrade, BS-VI project, hydrocracker, CDU, VDU, DHDS, polypropylene plant, petrochemical complex, cracker, aromatics, FCC, sulphur recovery, amine treating]
+      weak: [tank farm, crude pipeline, product pipeline, offshore platform, well pad, gas processing]
+    negative: [centrifugal pump API 610, fire water pump, compressor package only, catalyst supply only]
+
+  - id: biogas_slurry_sludge
+    label: "Biogas/CBG, sludge and slurry transfer"
+    sector_weight: 1.3
+    pump_types: [progressive_cavity, lobe, peristaltic, aodd]
+    typical_value_band: "INR 5-80 lakh per plant"
+    buyer_roles: [CBG developer, oil marketing company, sugar mill, municipal waste, EPC bio-energy]
+    keywords:
+      strong: [CBG plant, compressed biogas, biogas plant, anaerobic digester, digestate, sludge transfer, slurry pump, press mud, SATAT, bio-CNG]
+      medium: [municipal solid waste, MSW, food waste, cattle dung, distillery spentwash, sugar mill, organic waste, thickened sludge, sludge feed]
+      weak: [bioenergy, waste-to-energy, GOBARdhan, ethanol plant, 2G ethanol]
+    negative: [gas compressor only, biogas upgradation membrane only, solar plant]
+
+  - id: pharma_food_hygienic
+    label: "Pharma, food, dairy and beverage - hygienic transfer"
+    sector_weight: 1.1
+    pump_types: [lobe, aodd, peristaltic, progressive_cavity, gear_internal]
+    typical_value_band: "INR 1-30 lakh per line"
+    buyer_roles: [pharma API/formulation plant, dairy, F&B processor, process skid builder]
+    keywords:
+      strong: [lobe pump, sanitary pump, hygienic pump, CIP system, EHEDG, 3-A sanitary, API plant, bulk drug, dairy plant, milk processing]
+      medium: [formulation plant, oral solid dosage, injectables, fermentation, biotech, chocolate, confectionery, edible oil refinery, juice plant, brewery, distillery, sauce, ketchup, ice cream, cosmetics]
+      weak: [USFDA approved, WHO GMP, food park, PLI food processing, nutraceutical]
+    negative: [packaging machinery only, cold storage only, warehouse]
+
+  - id: chemicals_paints_specialty
+    label: "Chemicals, paints, resins and specialty chemicals"
+    sector_weight: 1.2
+    pump_types: [gear_internal, gear_external, aodd, screw, metering_diaphragm, vane]
+    typical_value_band: "INR 2-60 lakh per plant"
+    buyer_roles: [specialty chemical company, paint maker, agrochemical, EPC chemicals]
+    keywords:
+      strong: [viscous transfer, resin plant, polymer plant, paint plant, adhesive plant, solvent transfer, acid transfer, caustic transfer, gear pump, specialty chemicals plant]
+      medium: [agrochemical, dyes, pigments, intermediates, chlor-alkali, sulphuric acid plant, surfactant, lubricant blending, tank farm, isocyanate, epoxy, alkyd]
+      weak: [chemical park, PCPIR, SEZ chemicals, brownfield expansion chemicals]
+    negative: [trading of chemicals, warehousing only, chemical import tender supply only]
+
+  - id: semiconductor_electronics
+    label: "Semiconductor, display, battery and electronics"
+    sector_weight: 1.4
+    pump_types: [aodd_ptfe, bellows, metering_diaphragm, peristaltic]
+    typical_value_band: "INR 20 lakh-10 crore per fab (many units)"
+    buyer_roles: [fab/OSAT developer, chemical distribution system integrator, cleanroom EPC]
+    keywords:
+      strong: [semiconductor fab, OSAT, ATMP, wafer fab, ultrapure water, UPW, chemical distribution system, CDS, slurry delivery system, high purity chemical, wet bench]
+      medium: [display fab, cell manufacturing, battery gigafactory, lithium-ion, electrolyte, cathode material, PCB plant, ISM approved, cleanroom]
+      weak: [electronics manufacturing cluster, EMC, PLI electronics, solar cell, solar module fab]
+    negative: [assembly of phones only, data centre cooling only, solar EPC power plant]
+
+  - id: mining_minerals
+    label: "Mining, minerals, metals and cement"
+    sector_weight: 0.9
+    pump_types: [aodd, progressive_cavity, peristaltic, piston_reciprocating]
+    typical_value_band: "INR 2-40 lakh per site"
+    buyer_roles: [mining PSU, metals producer, cement, beneficiation EPC]
+    keywords:
+      strong: [beneficiation plant, flotation reagent dosing, filter press feed, thickener underflow, tailings, reagent dosing]
+      medium: [iron ore pellet, copper concentrator, zinc smelter, alumina refinery, coal washery, mineral processing, cement grinding additive]
+      weak: [mine development, smelter expansion, aluminium smelter, cement plant expansion]
+    negative: [dewatering submersible, slurry centrifugal pump, mining equipment hire, overburden removal]
+
+  - id: oil_gas_fuel_lube
+    label: "Oil and gas, terminals, fuel and lube transfer"
+    sector_weight: 1.0
+    pump_types: [screw, gear_external, gear_internal, vane, aodd]
+    typical_value_band: "INR 5 lakh-2 crore per terminal"
+    buyer_roles: [oil marketing company, terminal operator, power plant, lube blender, shipyard]
+    keywords:
+      strong: [LPG transfer pump, sliding vane pump, screw pump, fuel oil unloading, lube oil transfer, bitumen pump, LDO, HSD transfer, furnace oil]
+      medium: [POL terminal, LPG bottling plant, depot, tank terminal, lube blending plant, ATF, aviation fuel, marine terminal, bunkering, DG set fuel system]
+      weak: [city gas distribution, retail outlet, pipeline terminal, port oil berth]
+    negative: [dispensing units only, CNG compressor, retail fuel station construction]
+
+# ---------------------------------------------------------------
+# Global hard excludes (cap score at 10)
+# ---------------------------------------------------------------
+hard_exclude:
+  - agricultural pump
+  - solar water pump
+  - borewell
+  - handpump
+  - fire fighting pump
+  - booster pump domestic
+  - repair of submersible
+  - annual maintenance contract civil
+  - housekeeping
+
+# Global boosters (added once, any group)
+global_boost:
+  strong: [positive displacement pump, PD pump, reciprocating pump, rotary pump]
+  medium: [pump package, skid mounted, process package, packager]
+
+# ---------------------------------------------------------------
+# Watchlists seed (edit per user; competitor list is illustrative)
+# ---------------------------------------------------------------
+watchlists:
+  competitors: [Milton Roy, ProMinent, Grundfos dosing, LEWA, Netzsch, Seepex, Alfa Laval, SPX Flow, Wilden, Graco, Verder, Viking Pump, Roper, Tushaco, Sandur, Ashoka Pumps]
+  epc_and_licensors: [Engineers India, L&T Energy Hydrocarbon, Tata Projects, Thermax, VA Tech Wabag, Ion Exchange, Toyo Engineering, Technip Energies, Jacobs, Worley]
+  psu_buyers: [IOCL, BPCL, HPCL, ONGC, GAIL, NTPC, Coal India, NMDC, SAIL, NALCO]
+
+# HS codes for trade trend tracking
+trade_hs_codes:
+  - { code: "841350", label: "Other reciprocating positive displacement pumps" }
+  - { code: "841360", label: "Other rotary positive displacement pumps" }
+  - { code: "841320", label: "Hand pumps (exclude from PD trend, monitor only)" }
+  - { code: "841391", label: "Parts of pumps for liquids" }
