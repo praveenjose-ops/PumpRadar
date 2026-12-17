@@ -5,11 +5,15 @@ import "./globals.css";
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
+  viewportFit: "cover",
+  themeColor: "#131921",
 };
 
 export const metadata: Metadata = {
   title: "PumpRadar",
-  description: "Market intelligence for industrial positive-displacement pump sales teams in India.",
+  description: "Sales library and market intelligence for positive-displacement pump teams in India.",
+  applicationName: "PumpRadar",
+  appleWebApp: { capable: true, title: "PumpRadar", statusBarStyle: "default" },
   robots: { index: false, follow: false, nocache: true, noarchive: true, nosnippet: true },
 };
 
