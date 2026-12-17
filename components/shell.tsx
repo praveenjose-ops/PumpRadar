@@ -1,4 +1,4 @@
-import { Factory, FileText, Layers, LineChart, Presentation } from "lucide-react";
+import { Factory, FileText, House, Layers, LineChart, Presentation } from "lucide-react";
 import Link from "next/link";
 import { Suspense } from "react";
 import { currentSession } from "@/lib/auth/current";
@@ -7,6 +7,7 @@ import { KeepLibrary } from "./phone-library";
 import { SearchBox } from "./search-box";
 
 const tabs: { label: string; href: string; icon: typeof Factory; permission: Permission | null }[] = [
+  { label: "Home", href: "/", icon: House, permission: null },
   { label: "Presentations", href: "/#presentations", icon: Presentation, permission: "presentations" },
   { label: "Tech Specs", href: "/#specifications", icon: FileText, permission: "specifications" },
   { label: "Product Families", href: "/#families", icon: Layers, permission: "families" },
