@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="header">#131921</color>
+    <color name="paper">#EAEDED</color>
+    <color name="ink">#0F172A</color>
+    <color name="teal">#0F766E</color>
+</resources>
