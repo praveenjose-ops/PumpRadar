@@ -6,7 +6,7 @@ The edge is not raw data. Government portals and project databases already exist
 
 ## Scoring
 
-Source of truth: [taxonomy/pd-taxonomy.yaml](../taxonomy/pd-taxonomy.yaml), `taxonomy_version: 1.0.0` (updated 2026-12-17). Every enrichment stores that version so a later taxonomy edit can be re-scored. The same formula is in [.cursor/rules/scoring.mdc](../.cursor/rules/scoring.mdc). Do not change weights in code.
+Source of truth: [config/pd_taxonomy.yaml](../config/pd_taxonomy.yaml), `taxonomy_version: 1.0.0` (updated 2026-12-17). Every enrichment stores that version so a later taxonomy edit can be re-scored. The same formula is in [.cursor/rules/scoring.mdc](../.cursor/rules/scoring.mdc). Do not change weights in code.
 
 ```
 rule_score = min(100, sector_weight * (sum of matched keyword weights) + stage_bonus + value_bonus)
@@ -118,9 +118,20 @@ Do not compete on collection. License what is already packaged.
 
 CRM two-way sync, shipment-level trade, contact enrichment, a mobile app, CAPTCHA bypass, and scraping commercial project databases.
 
-## Build shape
+## Architecture
 
-One builder, six weeks, Python, Postgres, one web app, one scheduled job for ingest and the Monday brief. Generate the PDF from the same HTML as the email. Load `taxonomy/pd-taxonomy.yaml` at startup. Do not copy weights into a second config.
+This is the stack v1 must use. Do not swap a layer for a lookalike.
+
+- App: Next.js App Router, TypeScript strict, Tailwind, shadcn/ui.
+- Database: Postgres with Drizzle and pgvector. Use vectors to dedupe near-duplicate items and to search by similarity. A unique key on source plus external id still blocks exact repeats. Also store the raw payload and a content hash, and never drop the raw payload.
+- Jobs: Inngest. Daily ingestion, nightly enrichment, and the weekly brief.
+- Collectors: Python in `/collectors`. Each one implements `fetch(since) -> RawItem[]`. HTTPX, Playwright, or an Apify actor may sit behind that interface. Respect robots.txt and portal terms. Rate-limit to 1 request per 2 seconds per host. Set a clear User-Agent. Playwright only where no CAPTCHA is required. Do not solve or skip a CAPTCHA. Prefer a licensed JSON feed for CPPP and GeM.
+- LLM: structured JSON validated with Zod. A cheap model does the bulk scoring. A stronger model writes the weekly brief. On schema failure, retry once, then mark `needs_review`. Enrichment stores `model_version` and `taxonomy_version` and is re-runnable.
+- Email and PDF: Resend sends the email. React-PDF renders the PDF from the same brief payload.
+- Money is stored as INR crore and the original source value is kept. Dates are stored in UTC and shown in IST.
+- Tests use fixtures for every collector and for the scorer.
+
+Load `config/pd_taxonomy.yaml` at startup. No hard-coded keywords. Do not copy weights into a second config.
 
 Suggested week cuts, matching the prompt pack:
 

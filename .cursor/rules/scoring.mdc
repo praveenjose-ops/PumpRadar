@@ -1,11 +1,11 @@
 ---
-description: PD pump relevance scoring. Weights come from taxonomy/pd-taxonomy.yaml and must not be changed in code.
+description: PD pump relevance scoring. Weights come from config/pd_taxonomy.yaml and must not be changed in code.
 alwaysApply: true
 ---
 
 # PumpRadar scoring
 
-Source of truth: `taxonomy/pd-taxonomy.yaml`. Store `taxonomy_version` on every enrichment.
+Source of truth: `config/pd_taxonomy.yaml`. No hard-coded keywords in code. Store `taxonomy_version` on every enrichment. The scorer has fixture tests.
 
 ```
 rule_score = min(100, sector_weight * (sum of matched keyword weights) + stage_bonus + value_bonus)

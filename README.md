@@ -2,7 +2,10 @@
 
 Weekly market brief for positive-displacement pump sales. This repo holds the MVP blueprint and the Cursor prompts for a six-week build. It does not contain the application yet.
 
-- Scoring taxonomy: [taxonomy/pd-taxonomy.yaml](taxonomy/pd-taxonomy.yaml)
+v1 stack: Next.js App Router, TypeScript strict, Tailwind, shadcn/ui, Drizzle, Postgres, pgvector, Inngest, Zod, Python collectors in `/collectors`, a cheap model for scoring and a stronger model for the brief, Resend, and React-PDF.
+
+- Scoring taxonomy: [config/pd_taxonomy.yaml](config/pd_taxonomy.yaml)
+- Cursor rules: [.cursor/rules](.cursor/rules)
 - Blueprint: [docs/mvp-blueprint.md](docs/mvp-blueprint.md)
 - Prompt pack: [prompts/00-context.md](prompts/00-context.md)
 

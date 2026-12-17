@@ -4,13 +4,14 @@ Paste `prompts/00-context.md` first.
 
 ## Goal
 
-A Python app that boots, connects to Postgres, and loads `taxonomy/pd-taxonomy.yaml` without changing it.
+A Next.js App Router app (TypeScript strict, Tailwind, shadcn/ui, Drizzle) that boots against Postgres and loads `config/pd_taxonomy.yaml` without changing it.
 
 ## Build
 
-- App package, dependency file, `.env.example` with `DATABASE_URL` only.
+- Next.js app, dependency file, `.env.example` with `DATABASE_URL` only.
+- Enable pgvector. `items` has an embedding column for later dedupe and similarity search. Leave it null in week 1.
 - Tables: `items`, `sources`, `watchlists`, `watchlist_entries`, `enrichments`, `feedback`.
-- `items` holds source, external id, title, body, state, closing date, value in INR, stage, and raw JSON.
+- `items` holds source, external id, title, body, state, closing date, value in INR crore, the original source value, stage, raw JSON, content hash, and the embedding. Dates are `timestamptz` (UTC).
 - `enrichments` stores taxonomy version, application group id, pump type id, rule score, llm relevance, final score, and value band.
 - `feedback` stores item id, label (`relevant`, `not_relevant`, `won`, `lost`), and time.
 - Unique constraint so the same source and external id cannot insert twice.

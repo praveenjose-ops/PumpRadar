@@ -1,0 +1,18 @@
+---
+description: Versioned enrichment and Zod validation for LLM output
+alwaysApply: true
+---
+
+# Enrichment
+
+- Each enrichment stores `model_version` and `taxonomy_version` and can be re-run without deleting the previous row.
+- LLM output must parse against a Zod schema.
+- On validation failure, retry once. If it fails again, set the item to `needs_review`. Do not invent the missing fields.
+
+```typescript
+const parsed = Schema.safeParse(raw);
+if (!parsed.success) {
+  const second = Schema.safeParse(await callModelAgain());
+  if (!second.success) return { status: "needs_review" };
+}
+```

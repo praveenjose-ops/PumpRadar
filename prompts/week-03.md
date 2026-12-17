@@ -9,8 +9,8 @@ RSS and a Google News RSS query can add items, and each item can be tagged with 
 ## Build
 
 - Seed watchlists from the taxonomy: `competitors`, `epc_and_licensors`, `psu_buyers`.
-- A fourth watchlist, `keywords`, starts empty and can be edited in the database or a small YAML overlay. Do not put new names into `taxonomy/pd-taxonomy.yaml`.
-- RSS importer. Store title, link, published time, and source name. Upsert on link.
+- A fourth watchlist, `keywords`, starts empty and can be edited in the database or a small YAML overlay. Do not put new names into `config/pd_taxonomy.yaml`.
+- RSS importer behind the same collector interface, as a Python HTTPX worker. Store title, link, published time, and source name. Upsert on link. Inngest may call it. No daily cron until the function is idempotent.
 - Optional Google News RSS URL built from watchlist names. Fail soft when the network is down and leave a log line.
 - After insert, record which watchlist entries appear in the title or body.
 

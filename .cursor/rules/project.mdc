@@ -1,0 +1,23 @@
+---
+description: PumpRadar product, stack, money, dates, and commit size
+alwaysApply: true
+---
+
+# PumpRadar
+
+Market intelligence for industrial positive-displacement pump sales teams in India.
+
+Stack:
+
+- Next.js App Router, TypeScript strict, Tailwind, shadcn/ui
+- Drizzle, Postgres, pgvector
+- Inngest, Zod
+- Python collectors in `/collectors`
+- Resend and React-PDF for the Monday brief
+
+Rules:
+
+- Money is INR crore. Keep the source value as well as the crore figure.
+- Store dates in UTC. Show them in IST.
+- Small commits. One concern each.
+- Do not bypass CAPTCHAs.

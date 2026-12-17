@@ -1,0 +1,22 @@
+---
+description: Collector interface, raw storage, and portal access limits
+alwaysApply: true
+---
+
+# Collectors
+
+Every collector implements:
+
+```python
+class Collector:
+    def fetch(self, since) -> list[RawItem]: ...
+```
+
+- Store the raw payload and a content hash. Never drop or overwrite raw data.
+- Respect robots.txt and the portal's terms.
+- No CAPTCHA bypass. Skip CAPTCHA-gated hosts.
+- Rate-limit to 1 request per 2 seconds per host.
+- Send a clear User-Agent that identifies PumpRadar.
+- HTTPX, Playwright, and Apify actors all sit behind this same interface. Playwright only on hosts that do not show a CAPTCHA.
+
+Tests use fixtures for every collector. Do not hit live portals in tests.

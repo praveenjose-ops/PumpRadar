@@ -13,15 +13,16 @@ A Monday 08:00 IST email and a PDF, then a checklist for a pilot with 3–5 sale
 ## Build, after territories exist
 
 - A territory is a name plus the states and watchlist entries that belong in its section.
-- Job at Monday 08:00 Asia/Kolkata. Select items with `final_score >= 80`, closing within 21 days or stage in `feed_design`, `epc_award`, or `tender_open`.
+- Inngest function at Monday 08:00 Asia/Kolkata. Select items with `final_score >= 80`, closing within 21 days or stage in `feed_design`, `epc_award`, or `tender_open`.
 - One section per territory. Rank by final score, then closing date.
-- Render HTML once. Send that HTML as the email. Write the PDF from the same HTML.
+- A stronger model writes the short section prose. Classification stays on the cheap model.
+- One brief payload. Resend sends the email. React-PDF writes the PDF from that same payload.
 - Recipients come from environment variables, not from the taxonomy.
 - `docs/pilot.md`: who the 3–5 managers are (left blank), what to do for two Mondays, and what to count (brief opened, feedback clicks, calls the manager would make).
 
 ## Checks
 
-- A dry run writes the HTML and PDF and does not send mail.
+- A dry run writes the React-PDF file and does not call Resend.
 - The clock assertion uses Asia/Kolkata, not the server local zone.
 - 841320 rows never appear in the brief.
 
