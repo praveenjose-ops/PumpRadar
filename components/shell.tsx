@@ -26,10 +26,7 @@ export async function Shell({ children }: { children: React.ReactNode }) {
       <div className="sticky top-0 z-30">
       <header className="bg-[#131921] text-white">
         <div className="mx-auto max-w-6xl px-3 pb-3 pt-[max(0.75rem,env(safe-area-inset-top))]">
-          <div className="flex items-baseline justify-between gap-3">
-            <Link href="/" className="text-lg font-semibold">PumpRadar</Link>
-            <Link href="/account" className="shrink-0 text-sm text-white">Account</Link>
-          </div>
+          <Link href="/" className="text-lg font-semibold">PumpRadar</Link>
           <Suspense fallback={<div className="mt-2 h-11 rounded-md bg-white/10" />}>
             <SearchBox />
           </Suspense>
